@@ -11,3 +11,13 @@
   .float { animation: none; }
   [data-tilt] { transition: none; }
 }
+
+/* tombol utama: sudut bergerigi pixel (kelipatan 4px) */
+.btn-pixel {
+  background: #4A6B5D; color: #F4F3EE;
+  clip-path: polygon(0 4px, 4px 4px, 4px 0, calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px));
+  transition: transform .2s ease-out, background-color .2s ease;
+}
+.btn-pixel:hover { transform: translateY(-4px); background: #3F5C4F; }
+.btn-pixel:active { transform: translateY(0); }
+.btn-pixel:focus-visible { background: #1C1C1C; outline: none; }

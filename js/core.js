@@ -26,3 +26,15 @@ if ('IntersectionObserver' in window) {
 }
 
 I18N.init();
+
+// menu aktif mengikuti section yang sedang terlihat
+const navLinks = [...document.querySelectorAll('.nav-link')];
+const spy = new IntersectionObserver((entries) => {
+  entries.forEach((e) => {
+    if (!e.isIntersecting) return;
+    navLinks.forEach((l) => l.removeAttribute('aria-current'));
+    const l = navLinks.find((x) => x.getAttribute('href') === '#' + e.target.id);
+    if (l) l.setAttribute('aria-current', 'true');
+  });
+}, { rootMargin: '-40% 0px -55% 0px' });
+document.querySelectorAll('main section[id]').forEach((s) => spy.observe(s));
