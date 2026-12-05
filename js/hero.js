@@ -6,6 +6,9 @@ I18N.add({
     'hero.sub': 'I build *web applications* and *data systems* that are clear, reliable, and easy to use.',
     'hero.cta1': 'View Projects',
     'hero.cv': 'Download CV',
+    'hero.b1': 'Systems Thinking',
+    'hero.b2': 'Problem Solving',
+    'hero.b3': 'Teamwork',
   },
   id: {
     'hero.eyebrow': 'Sistem Informasi / Fullstack & Data',
@@ -13,6 +16,9 @@ I18N.add({
     'hero.sub': 'Saya membangun *aplikasi web* dan *sistem data* yang jelas, andal, dan mudah digunakan.',
     'hero.cta1': 'Lihat Proyek',
     'hero.cv': 'Unduh CV',
+    'hero.b1': 'Berpikir Sistem',
+    'hero.b2': 'Pemecahan Masalah',
+    'hero.b3': 'Kerja Tim',
   }
 });
 
