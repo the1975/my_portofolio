@@ -6,7 +6,10 @@ window.I18N = {
     document.documentElement.lang = lang;
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const text = this.dict[lang][el.dataset.i18n];
-      if (text) el.textContent = text;
+      if (!text) return;
+      if (el.hasAttribute('data-i18n-mark')) {
+        el.innerHTML = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\*(.+?)\*/g, '<mark class="hl">$1</mark>');
+      } else el.textContent = text;
     });
     try { localStorage.setItem('lang', lang); } catch {}
   },

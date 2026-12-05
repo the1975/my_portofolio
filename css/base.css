@@ -38,3 +38,18 @@ html[lang="id"] #langBtn [data-lang="id"] { color: #1C1C1C; font-weight: 600; }
 }
 .nav-link[aria-current="true"]::before { transform: translateX(-50%) scale(1); }
 .nav-link[aria-current="true"]::after { transform: scaleX(0); }
+
+/* penanda stabilo: garis menyapu dari kiri ke kanan dalam langkah pixel */
+mark.hl {
+  color: #1C1C1C; background-color: transparent;
+  background-image: linear-gradient(rgba(200, 109, 81, .32), rgba(200, 109, 81, .32));
+  background-repeat: no-repeat; background-position: 0 88%; background-size: 0% 56%;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  padding: 0 4px; margin: 0 -4px;
+  animation: mark-sweep .8s steps(10, end) .9s forwards;
+}
+mark.hl:nth-of-type(2) { animation-delay: 1.5s; }
+@keyframes mark-sweep { to { background-size: 100% 56%; } }
+@media (prefers-reduced-motion: reduce) {
+  mark.hl { animation: none; background-size: 100% 56%; }
+}

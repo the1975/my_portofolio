@@ -33,13 +33,7 @@
 .btn-pixel--ghost::before { background: #F4F3EE; box-shadow: inset 0 -4px 0 #D9D5C6; }
 .btn-pixel--ghost:hover::before { background: #EAE7DC; }
 
-/* panah gulir pixel: bergerak dua langkah */
-.scroll-pixel { color: #5C5C58; transition: color .2s ease; }
-.scroll-pixel:hover { color: #1C1C1C; }
-.scroll-pixel svg { animation: nudge 1.2s linear infinite; }
-@keyframes nudge { 0%, 49% { transform: translateY(0); } 50%, 100% { transform: translateY(4px); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .scroll-pixel svg { animation: none; }
   .btn-pixel, .btn-pixel::before { transition: none; }
 }
