@@ -1,0 +1,13 @@
+/* hero: karakter melayang pelan + miring mengikuti sentuhan */
+.float { animation: float 6s ease-in-out infinite; }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+[data-tilt] {
+  transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform .3s ease-out; will-change: transform;
+}
+.hero-frame img { image-rendering: pixelated; }
+
+@media (prefers-reduced-motion: reduce) {
+  .float { animation: none; }
+  [data-tilt] { transition: none; }
+}

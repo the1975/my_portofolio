@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leonardo Yanuarianto — Portfolio</title>
+  <meta name="description" content="Information Systems student — Fullstack & Data. Nganjuk, ID.">
+  <meta name="theme-color" content="#F4F3EE">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tailwind.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/hero.css">
+</head>
+<body class="bg-paper font-sans text-ink antialiased">
+
+  <header id="nav" class="fixed inset-x-0 top-0 z-50">
+    <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 md:px-8">
+      <a href="#home" class="font-pixel text-xl">Leonardo.</a>
+      <nav class="hidden items-center gap-8 lg:flex" aria-label="Utama">
+        <a class="nav-link" href="#home">Home</a>
+        <a class="nav-link" href="#about">About</a>
+        <a class="nav-link" href="#projects">Projects</a>
+        <a class="nav-link" href="#certs">Certs</a>
+        <a class="nav-link" href="#moments">Moments</a>
+        <a class="nav-link" href="#on-repeat">On Repeat</a>
+        <a class="nav-link" href="#contact">Contact</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <a href="https://github.com/the1975" target="_blank" rel="noopener" aria-label="GitHub"
+           class="flex h-11 w-11 items-center justify-center rounded-lg transition-colors duration-200 hover:bg-cream">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        </a>
+        <button id="langBtn" type="button" aria-label="Switch language" class="flex h-11 items-center rounded-lg px-3 font-mono text-xs tracking-widest transition-colors duration-200 hover:bg-cream"><span data-lang="en">EN</span><span class="px-1 text-muted">/</span><span data-lang="id">ID</span></button>
+        <button id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel" aria-label="Menu"
+                class="flex h-11 w-11 items-center justify-center rounded-lg border border-ink transition-colors duration-200 hover:bg-cream lg:hidden">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav id="menuPanel" class="hidden border-b border-ink/10 bg-paper px-4 pb-6 pt-2 lg:hidden" aria-label="Menu HP">
+      <a class="block border-b border-ink/10 py-4 font-pixel text-2xl" href="#about">About</a>
+      <a class="block border-b border-ink/10 py-4 font-pixel text-2xl" href="#projects">Projects</a>
+      <a class="block border-b border-ink/10 py-4 font-pixel text-2xl" href="#certs">Certs</a>
+      <a class="block border-b border-ink/10 py-4 font-pixel text-2xl" href="#moments">Moments</a>
+      <a class="block border-b border-ink/10 py-4 font-pixel text-2xl" href="#on-repeat">On Repeat</a>
+      <a class="block py-4 font-pixel text-2xl" href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <section id="home" class="flex min-h-svh items-center px-4 pb-16 pt-24 md:px-8">
+      <div class="mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-2">
+        <div class="order-2 lg:order-1">
+          <p class="reveal font-mono text-xs uppercase tracking-widest text-sage-dark" style="--d:0ms" data-i18n="hero.eyebrow">Information Systems / Fullstack &amp; Data</p>
+          <h1 class="mt-6">
+            <span class="reveal block text-2xl font-medium md:text-3xl" style="--d:100ms" data-i18n="hero.hello">Hello, I'm</span>
+            <span class="reveal block font-pixel text-6xl font-bold leading-none tracking-tight md:text-8xl" style="--d:200ms">Leonardo.</span>
+          </h1>
+          <p class="reveal mt-6 max-w-md text-base leading-relaxed text-muted md:text-lg" style="--d:300ms" data-i18n="hero.sub">I build web applications and data systems that are clear, reliable, and easy to use.</p>
+          <div class="reveal mt-10 flex flex-wrap items-center gap-4" style="--d:400ms">
+            <a href="#projects" data-i18n="hero.cta1"
+               class="inline-flex h-12 items-center rounded-lg border border-ink bg-sage-dark px-6 text-sm font-medium text-paper shadow-tactile transition-all duration-200 ease-out hover:-translate-x-1 hover:-translate-y-1 hover:shadow-tactile-lg active:translate-x-1 active:translate-y-1 active:shadow-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sage-dark">View Projects</a>
+            <a href="#about" class="group inline-flex h-12 items-center gap-2 px-4 text-sm font-medium">
+              <span data-i18n="hero.cta2">About Me</span>
+              <svg class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+          <a href="#about" class="reveal mt-16 hidden items-center gap-2 font-mono text-xs uppercase tracking-widest text-muted lg:inline-flex" style="--d:500ms">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+            <span data-i18n="hero.scroll">Scroll</span>
+          </a>
+        </div>
+
+        <figure class="reveal order-1 flex flex-col items-center lg:order-2" style="--d:150ms">
+          <div class="float w-64 sm:w-72 lg:w-96">
+            <div data-tilt class="hero-frame aspect-square overflow-hidden rounded-xl border border-ink bg-sage-light shadow-tactile-lg">
+              <img src="img/profil/hero.gif" alt="Leonardo, ilustrasi pixel beranimasi" width="360" height="360" fetchpriority="high" class="h-full w-full object-cover">
+            </div>
+          </div>
+          <figcaption class="mt-6 font-mono text-xs uppercase tracking-widest text-muted">Nganjuk, ID — Portfolio</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="about" class="px-4 py-24 md:px-8 md:py-32">
+      <div class="mx-auto max-w-6xl">
+        <header class="rv mb-12 md:mb-16">
+          <p class="font-mono text-xs uppercase tracking-widest text-sage-dark" data-i18n="about.eyebrow">01 / About me</p>
+          <h2 class="mt-4 font-pixel text-5xl font-bold tracking-tight md:text-6xl" data-i18n="about.title">About.</h2>
+        </header>
+
+        <div class="grid gap-4 md:grid-cols-12 md:gap-6">
+          <article class="rv group flex flex-col overflow-hidden rounded-xl border border-ink bg-cream shadow-tactile md:col-span-4 md:row-span-2">
+            <div class="relative aspect-[4/5] overflow-hidden bg-sage-light md:aspect-auto md:flex-1">
+              <img src="img/profil/about.jpg" alt="Leonardo" width="640" height="800" loading="lazy" onerror="this.style.display='none'"
+                   class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105">
+            </div>
+            <div class="flex items-center justify-between border-t border-ink px-4 py-3 font-mono text-xs uppercase tracking-widest">
+              <span>Leonardo Y.</span>
+              <span class="text-muted">Nganjuk, ID</span>
+            </div>
+          </article>
+
+          <article class="rv rounded-xl border border-ink bg-cream p-6 shadow-tactile md:col-span-8 md:p-8" style="--d:100ms">
+            <p class="font-mono text-xs uppercase tracking-widest text-muted">Bio</p>
+            <p class="mt-4 text-xl font-medium leading-snug md:text-2xl" data-i18n="about.bio">Information Systems student at UNP Kediri focused on fullstack web development and data processing. I turn real problems into clean, working systems.</p>
+            <div class="mt-8 flex flex-wrap gap-x-8 gap-y-2 border-t border-ink/10 pt-4 font-mono text-xs uppercase tracking-widest text-muted">
+              <span>UNP Kediri</span>
+              <span>Fullstack &amp; Data</span>
+              <span data-i18n="about.since">2025 — Now</span>
+            </div>
+          </article>
+
+          <article class="rv rounded-xl border border-ink bg-paper p-6 shadow-tactile md:col-span-4" style="--d:200ms">
+            <p class="font-mono text-xs uppercase tracking-widest text-muted" data-i18n="about.stack">Stack</p>
+            <ul id="stackList" class="mt-4 flex flex-wrap gap-2"></ul>
+          </article>
+
+          <article class="rv rounded-xl border border-ink bg-sage-light p-6 shadow-tactile md:col-span-4" style="--d:300ms">
+            <p class="font-mono text-xs uppercase tracking-widest text-muted" data-i18n="about.focus">Focus</p>
+            <ul class="mt-4 space-y-3 text-base font-medium">
+              <li class="flex items-center gap-3"><span class="h-2 w-2 bg-sage-dark" aria-hidden="true"></span><span data-i18n="about.focus1">Web Development</span></li>
+              <li class="flex items-center gap-3"><span class="h-2 w-2 bg-sage-dark" aria-hidden="true"></span><span data-i18n="about.focus2">Data Processing</span></li>
+              <li class="flex items-center gap-3"><span class="h-2 w-2 bg-sage-dark" aria-hidden="true"></span><span data-i18n="about.focus3">System Design</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/hero.js"></script>
+  <script src="js/about.js"></script>
+  <script src="js/core.js"></script>
+</body>
+</html>
