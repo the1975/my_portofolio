@@ -44,7 +44,7 @@
 
   <main>
 
-    <section id="home" class="flex min-h-svh items-center px-4 pb-16 pt-24 md:px-8 lg:px-12">
+    <section id="home" class="relative flex min-h-svh items-center px-4 pb-16 pt-24 md:px-8 lg:px-12">
       <div class="mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-2">
         <div class="order-2 lg:order-1">
           <p class="reveal font-mono text-sm uppercase tracking-widest text-sage-dark" style="--d:0ms" data-i18n="hero.eyebrow">Information Systems / Fullstack &amp; Data</p>
@@ -56,15 +56,8 @@
           <div class="reveal mt-8 flex flex-wrap items-center gap-4" style="--d:400ms">
             <a href="#projects" data-i18n="hero.cta1"
                class="btn-pixel inline-flex h-12 items-center px-7 text-lg font-medium">View Projects</a>
-            <a href="#about" class="group inline-flex h-12 items-center gap-3 px-4 text-lg font-medium">
-              <span data-i18n="hero.cta2">About Me</span>
-              <svg class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
+            <a id="cvBtn" href="#" target="_blank" rel="noopener" class="btn-pixel btn-pixel--ghost hidden h-12 items-center gap-3 px-7 text-lg font-medium"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span data-i18n="hero.cv">Download CV</span></a>
           </div>
-          <a href="#about" class="reveal mt-24 hidden items-center gap-2 font-mono text-xs uppercase tracking-widest text-muted lg:inline-flex" style="--d:500ms">
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
-            <span data-i18n="hero.scroll">Scroll</span>
-          </a>
         </div>
 
         <figure class="reveal order-1 flex flex-col items-center lg:order-2" style="--d:150ms">
@@ -76,6 +69,7 @@
           <figcaption class="mt-6 font-mono text-xs uppercase tracking-widest text-ink">Nganjuk, ID — Portfolio</figcaption>
         </figure>
       </div>
+    <a href="#about" aria-label="Scroll" class="scroll-pixel absolute bottom-8 left-1/2 hidden h-11 w-11 -translate-x-1/2 items-center justify-center lg:flex"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 6h4v2H4zM6 8h4v2H6zM8 10h4v2H8zM10 12h4v2h-4zM16 6h4v2h-4zM14 8h4v2h-4zM12 10h4v2h-4z"/></svg></a>
     </section>
 
     <section id="about" class="px-4 py-24 md:px-8 md:py-32">

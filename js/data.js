@@ -7,6 +7,7 @@ const SITE = {
   email: 'leonardoyanuarianto907@gmail.com',
   whatsapp: '6285733283841',
   github: 'the1975',
+  cv: '', // isi link CV (Google Drive atau file di repo) supaya tombol Download CV muncul
   links: {
     github: 'https://github.com/the1975',
     linkedin: 'https://linkedin.com/in/leonardoyanuarianto',
