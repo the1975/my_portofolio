@@ -85,3 +85,58 @@
       </div>
     </section>
 
+    <section id="about" class="px-4 py-24 md:px-8 md:py-32">
+      <div class="mx-auto max-w-6xl">
+        <header class="rv mb-12 md:mb-16">
+          <p class="font-mono text-xs uppercase tracking-widest text-sage-dark" data-i18n="about.eyebrow">01 / About me</p>
+          <h2 class="mt-4 font-pixel text-5xl font-bold tracking-tight md:text-6xl" data-i18n="about.title">About.</h2>
+        </header>
+
+        <div class="grid gap-4 md:grid-cols-12 md:gap-6">
+          <article class="rv group flex flex-col overflow-hidden rounded-xl border border-ink bg-cream shadow-tactile md:col-span-4 md:row-span-2">
+            <div class="relative aspect-[4/5] overflow-hidden bg-sage-light md:aspect-auto md:flex-1">
+              <img src="img/profil/about.jpg" alt="Leonardo" width="640" height="800" loading="lazy" onerror="this.style.display='none'"
+                   class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105">
+            </div>
+            <div class="flex items-center justify-between border-t border-ink px-4 py-3 font-mono text-xs uppercase tracking-widest">
+              <span>Leonardo Y.</span>
+              <span class="text-muted">Nganjuk, ID</span>
+            </div>
+          </article>
+
+          <article class="rv rounded-xl border border-ink bg-cream p-6 shadow-tactile md:col-span-8 md:p-8" style="--d:100ms">
+            <p class="font-mono text-xs uppercase tracking-widest text-muted">Bio</p>
+            <p class="mt-4 text-xl font-medium leading-snug md:text-2xl" data-i18n="about.bio">Information Systems student at UNP Kediri focused on fullstack web development and data processing. I turn real problems into clean, working systems.</p>
+            <div class="mt-8 flex flex-wrap gap-x-8 gap-y-2 border-t border-ink/10 pt-4 font-mono text-xs uppercase tracking-widest text-muted">
+              <span>UNP Kediri</span>
+              <span>Fullstack &amp; Data</span>
+              <span data-i18n="about.since">2025 — Now</span>
+            </div>
+          </article>
+
+          <article class="rv rounded-xl border border-ink bg-paper p-6 shadow-tactile md:col-span-4" style="--d:200ms">
+            <p class="font-mono text-xs uppercase tracking-widest text-muted" data-i18n="about.stack">Stack</p>
+            <ul id="stackList" class="mt-4 flex flex-wrap gap-2"></ul>
+          </article>
+
+          <article class="rv rounded-xl border border-ink bg-sage-light p-6 shadow-tactile md:col-span-4" style="--d:300ms">
+            <p class="font-mono text-xs uppercase tracking-widest text-muted" data-i18n="about.focus">Focus</p>
+            <ul class="mt-4 space-y-3 text-base font-medium">
+              <li class="flex items-center gap-3"><span class="h-2 w-2 bg-sage-dark" aria-hidden="true"></span><span data-i18n="about.focus1">Web Development</span></li>
+              <li class="flex items-center gap-3"><span class="h-2 w-2 bg-sage-dark" aria-hidden="true"></span><span data-i18n="about.focus2">Data Processing</span></li>
+              <li class="flex items-center gap-3"><span class="h-2 w-2 bg-sage-dark" aria-hidden="true"></span><span data-i18n="about.focus3">System Design</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/hero.js"></script>
+  <script src="js/about.js"></script>
+  <script src="js/core.js"></script>
+</body>
+</html>
