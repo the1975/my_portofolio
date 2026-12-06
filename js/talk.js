@@ -4,55 +4,67 @@ const TALK = {
   en: {
     intro: [
       ['HELLO', 'Welcome! 😀'],
-      ['HELLO', "Hope you're comfortable here. Take your time! 😊"],
-      ['PSST', 'Wait... are you curious about Leo? 👀'],
-      ['PSST', "Let me tell you what he's like. Don't tell him I said so! 🤫"]
+      ['HELLO', "Make yourself at home, okay? I promise I'm friendly. Mostly. 😉"],
+      ['PSST', 'Oh? Are you curious about Leo? 👀'],
+      ['PSST', "Fine, I'll tell you. But you didn't hear it from me! 🤫"]
     ],
     skill: [
-      ['SYSTEMS THINKING', 'Leo never starts coding before he sees the whole picture. Very methodical! 🗺️'],
-      ['PROBLEM SOLVING', 'Big problem? He chops it into tiny pieces and solves them one by one. 🧩'],
-      ['TEAMWORK', 'Surprisingly good with people. He learned it organizing village events. 🤝'],
-      ['FAST LEARNER', 'New tool? He reads the docs, breaks it, then fixes it. That is how he learns. 📚'],
-      ['ATTENTION TO DETAIL', 'He can spot a 1-pixel misalignment from across the room. Seriously. 🔍']
+      ['SYSTEMS THINKING', "Honestly, Leo won't write a single line before he sees the whole picture. Annoyingly organized. 🗺️"],
+      ['PROBLEM SOLVING', 'Big problem? He just chops it into tiny pieces and fixes them one by one. Show-off. 🧩'],
+      ['TEAMWORK', "He's actually great with people! He learned it running village events. Don't tell him I said that. 🤝"],
+      ['FAST LEARNER', "New tool? He reads the docs, breaks it, then fixes it. That's his whole method. 📚"],
+      ['ATTENTION TO DETAIL', 'He notices a 1-pixel misalignment from across the room. Seriously. Kind of scary. 🔍']
     ],
     hobby: [
-      ['MUSIC', 'He codes with headphones on. Arctic Monkeys on repeat. 🎧'],
-      ['WEEKEND BUILDS', 'Weekends? Side projects. Always side projects. 🛠️'],
+      ['MUSIC', 'He codes with headphones on and Arctic Monkeys on repeat. Cool, I guess? 🎧'],
+      ['WEEKEND BUILDS', 'Weekends? Side projects. Always side projects. Does that guy ever rest?! 🛠️'],
       ['DATA', 'He gets weirdly excited about messy datasets. Weird, right? 📊']
     ],
     random: [
-      ['BTW', 'One missing semicolon. Three hours. He still talks about it. 😭'],
-      ['COMPLAINT', 'His CSS only behaves when nobody is watching. 🙃'],
-      ['RANDOM', 'Coding on a phone is a sport. His thumbs deserve a medal. 🏅'],
-      ['BTW', 'He says "five more minutes" about everything. Everything. ⏰'],
+      ['BTW', 'One missing semicolon. Three hours. And he STILL talks about it! 😭'],
+      ['COMPLAINT', "His CSS only behaves when nobody's watching. Ugh! 🙃"],
+      ['RANDOM', "He keeps 47 browser tabs open and says they're all important. All of them. 🗂️"],
+      ['BTW', 'He says "five more minutes" about everything. Everything! ⏰'],
       ['COMPLAINT', 'The coffee is cold again. Classic Leo. ☕']
+    ],
+    tease: [
+      ['HEY', 'Hm? Still here? 😏 Interested in me, or in Leo?'],
+      ['HMM', "You haven't scrolled at all, you know... am I that interesting? 😳"],
+      ['PSST', "Okay, okay, I know I'm charming. But there's so much more below! 👇"],
+      ['REAL TALK', "Seriously, scroll down. Leo's projects are way better than my chatter. 😤"]
     ]
   },
   id: {
     intro: [
       ['HALO', 'Selamat datang! 😀'],
-      ['HALO', 'Semoga betah dan nyaman ya. Santai aja! 😊'],
-      ['PSST', 'Eh... kamu penasaran sama Leo ya? 👀'],
-      ['PSST', 'Sini aku ceritain orangnya. Jangan bilang-bilang ya! 🤫']
+      ['HALO', 'Anggap aja rumah sendiri, ya. Aku ramah kok. Kebanyakan. 😉'],
+      ['PSST', 'Oh? Kamu penasaran sama Leo ya? 👀'],
+      ['PSST', 'Ya udah, aku cerita. Tapi jangan bilang-bilang ya! 🤫']
     ],
     skill: [
-      ['BERPIKIR SISTEM', 'Leo nggak pernah mulai ngoding sebelum lihat gambaran besarnya. Rapi banget! 🗺️'],
-      ['PEMECAHAN MASALAH', 'Masalah besar? Dipecah kecil-kecil, lalu diberesin satu-satu. 🧩'],
-      ['KERJA TIM', 'Ternyata jago kerja bareng orang. Belajarnya dari ngurus acara desa. 🤝'],
-      ['CEPAT BELAJAR', 'Alat baru? Baca dokumentasi, dibongkar, lalu dibenerin. Gitu cara belajarnya. 📚'],
-      ['TELITI', 'Geser satu pixel aja dia sadar dari jauh. Serius. 🔍']
+      ['BERPIKIR SISTEM', 'Jujur, Leo nggak bakal nulis satu baris pun sebelum lihat gambaran besarnya. Rapi banget, nyebelin. 🗺️'],
+      ['PEMECAHAN MASALAH', 'Masalah gede? Dipecah kecil-kecil, diberesin satu-satu. Sok jago banget. 🧩'],
+      ['KERJA TIM', 'Dia tuh sebenarnya jago kerja bareng orang! Belajarnya dari ngurus acara desa. Jangan bilang dia ya. 🤝'],
+      ['CEPAT BELAJAR', 'Alat baru? Baca dokumentasi, dibongkar, terus dibenerin. Gitu aja metodenya. 📚'],
+      ['TELITI', 'Geser satu pixel aja dia sadar dari jauh. Serius. Agak serem. 🔍']
     ],
     hobby: [
-      ['MUSIK', 'Ngoding sambil pakai headphone. Arctic Monkeys terus diputar ulang. 🎧'],
-      ['WEEKEND BUILDS', 'Akhir pekan? Proyek sampingan. Selalu proyek sampingan. 🛠️'],
+      ['MUSIK', 'Ngoding sambil pakai headphone, Arctic Monkeys diputar ulang terus. Keren sih, kayaknya. 🎧'],
+      ['WEEKEND BUILDS', 'Akhir pekan? Proyek sampingan. Selalu proyek sampingan. Dia nggak pernah istirahat apa?! 🛠️'],
       ['DATA', 'Anehnya dia senang banget lihat data yang berantakan. Aneh kan? 📊']
     ],
     random: [
-      ['BTW', 'Kurang satu titik koma. Tiga jam. Sampai sekarang masih dibahas. 😭'],
-      ['CURHAT', 'CSS-nya cuma nurut kalau nggak diawasi. 🙃'],
-      ['RANDOM', 'Ngoding di HP itu olahraga. Jempolnya pantas dapat medali. 🏅'],
-      ['BTW', 'Selalu bilang "lima menit lagi" soal apa pun. Apa pun. ⏰'],
+      ['BTW', 'Kurang satu titik koma. Tiga jam. Dan dia MASIH bahas itu! 😭'],
+      ['CURHAT', 'CSS-nya cuma nurut kalau nggak diawasi. Ih! 🙃'],
+      ['RANDOM', 'Tab browsernya ada 47 dan katanya semuanya penting. Semuanya. 🗂️'],
+      ['BTW', 'Selalu bilang "lima menit lagi" soal apa pun. Apa pun! ⏰'],
       ['CURHAT', 'Kopinya dingin lagi. Khas Leo. ☕']
+    ],
+    tease: [
+      ['HEI', 'Hm? Masih di sini? 😏 Tertarik sama aku, atau sama Leo?'],
+      ['HMM', 'Kamu belum scroll sama sekali lho... aku semenarik itu ya? 😳'],
+      ['PSST', 'Iya iya, aku tahu aku memikat. Tapi di bawah masih banyak yang harus kamu lihat! 👇'],
+      ['JUJUR', 'Serius, scroll ke bawah. Proyek Leo jauh lebih keren dari ocehanku. 😤']
     ]
   }
 };
@@ -72,8 +84,8 @@ if (talkStage) {
 
   const kinds = ['skill', 'hobby', 'random'];
   const introPos = [2, 2, 1, 3];
-  const pointer = { skill: 0, hobby: 0, random: 0 };
-  let step = 0, round = 0, lastPos = 0, wait = 0, typer = 0;
+  const pointer = { skill: 0, hobby: 0, random: 0, tease: 0 };
+  let step = 0, round = 0, beat = 0, lastPos = 0, wait = 0, typer = 0, heroOn = true;
   const data = () => TALK[document.documentElement.lang] || TALK.en;
   const split = (s) => (window.Intl && Intl.Segmenter)
     ? Array.from(new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(s), (x) => x.segment)
@@ -82,8 +94,11 @@ if (talkStage) {
   const pick = () => {
     const d = data();
     if (step < d.intro.length) { const i = step; step += 1; return { kind: 'intro', item: d.intro[i], pos: introPos[i] }; }
-    const kind = kinds[round % kinds.length];
-    round += 1;
+    beat += 1;
+    const idle = performance.now() > 25000 && window.scrollY < 80;
+    let kind;
+    if (idle && beat % 2 === 0) kind = 'tease';
+    else { kind = kinds[round % kinds.length]; round += 1; }
     const list = d[kind];
     const item = list[pointer[kind] % list.length];
     pointer[kind] += 1;
@@ -128,7 +143,9 @@ if (talkStage) {
       }
     }, 32);
   };
-  const play = () => { stop(); step = 0; round = 0; box.className = 'say'; wait = setTimeout(show, 400); };
+  const play = () => { stop(); step = 0; round = 0; beat = 0; box.className = 'say'; wait = setTimeout(show, 400); };
+  const pause = () => { stop(); box.className = 'say'; };
+  const resume = () => { clearTimeout(wait); wait = setTimeout(show, 600); };
 
   box.addEventListener('click', () => {
     if (calm) { show(); return; }
@@ -136,7 +153,12 @@ if (talkStage) {
     if (box.classList.contains('is-typing')) { stop(); typedEl.textContent = ghostEl.textContent; wait = setTimeout(hide, 900); } else hide();
   });
   document.addEventListener('langchange', play);
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) { stop(); box.className = 'say'; } else { clearTimeout(wait); wait = setTimeout(show, 600); }
-  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); else if (heroOn) resume(); });
+  const home = document.getElementById('home');
+  if (home && 'IntersectionObserver' in window) {
+    new IntersectionObserver((es) => {
+      heroOn = es[0].isIntersecting;
+      if (heroOn && !document.hidden) resume(); else pause();
+    }, { threshold: 0.2 }).observe(home);
+  }
 }
