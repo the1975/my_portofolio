@@ -39,37 +39,40 @@
 }
 
 
-/* percakapan karakter: banner hitam bergaya Persona, teks diketik */
+
+/* percakapan karakter ala komik: banner hitam bergaya Persona di kiri foto (layar laptop 1280px ke atas) */
+.say-stage { position: absolute; inset: 0; pointer-events: none; display: none; }
+@media (min-width: 1280px) { .say-stage { display: block; } }
 .say {
-  position: absolute; left: -24px; right: -24px; bottom: 16px; z-index: 2; isolation: isolate;
-  padding: 16px 24px 24px 44px; text-align: left; cursor: pointer;
-  background: #F4F3EE; color: #F4F3EE; transform: rotate(-2deg);
-  clip-path: polygon(0 16px, 40px 0, 100% 6px, calc(100% - 16px) 100%, 28px calc(100% - 4px), 36px calc(100% - 20px));
+  position: absolute; isolation: isolate; width: 264px; padding: 28px 44px 20px 36px;
+  color: #F4F3EE; text-align: left; pointer-events: auto; cursor: pointer; opacity: 0;
+  transform: rotate(var(--r, -2deg)); filter: drop-shadow(4px 4px 0 rgba(28, 28, 28, .2));
+  transition: opacity .3s steps(3, end);
 }
-.say::before {
-  content: ""; position: absolute; inset: 0; z-index: -1; background: #1C1C1C;
-  clip-path: polygon(6px 17px, 42px 3px, calc(100% - 3px) 8px, calc(100% - 18px) calc(100% - 3px), 30px calc(100% - 7px), 38px calc(100% - 22px));
-  transition: background-color .15s steps(2, end);
+.say--1 { top: -24px; left: -208px; --r: -2deg; }
+.say--2 { top: 168px; left: -216px; --r: 1.5deg; }
+.say--3 { top: 320px; left: -208px; --r: -1.5deg; }
+.say.is-in { opacity: 1; animation: say-in .35s cubic-bezier(.34, 1.56, .64, 1) backwards; }
+.say.is-old { opacity: .45; }
+.say.is-out { opacity: 0; }
+.say-bg { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; overflow: visible; transform: scaleX(-1); }
+.say-tag {
+  position: absolute; top: -12px; left: 12px; height: 28px; padding: 0 16px; background: #1C1C1C;
+  transform: rotate(-4deg); clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
 }
-.say:hover::before { background: #2A2A2A; }
-.say:focus-visible { background: #C86D51; outline: none; }
-.say:not(.is-in) { opacity: 0; }
-.say.is-in { animation: say-in .35s cubic-bezier(.34, 1.56, .64, 1) both; }
-.say-label { display: block; font: 500 12px/16px 'JetBrains Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: #C86D51; }
-.say-text { position: relative; display: block; margin-top: 4px; font: 600 16px/24px Inter, sans-serif; }
+.say-tag::before { content: ""; position: absolute; inset: 2px; background: #F4F3EE; clip-path: polygon(11px 0, 100% 0, calc(100% - 11px) 100%, 0 100%); }
+.say-tag-t { position: relative; display: block; white-space: nowrap; font: 700 12px/28px 'JetBrains Mono', monospace; letter-spacing: .08em; text-transform: uppercase; color: #1C1C1C; }
+.say-text { position: relative; margin: 0; font: 600 16px/24px Inter, sans-serif; }
 .say-ghost { visibility: hidden; }
 .say-typed { position: absolute; inset: 0; }
-.is-talking .say-typed::after {
+.say.is-typing .say-typed::after {
   content: ""; display: inline-block; width: 8px; height: 16px; margin-left: 4px; vertical-align: -2px;
   background: #C86D51; animation: caret .6s steps(1) infinite;
 }
-@keyframes say-in { from { opacity: 0; transform: translateY(8px) rotate(-5deg) scale(.7); } to { opacity: 1; transform: rotate(-2deg) scale(1); } }
+@keyframes say-in { from { opacity: 0; scale: .7; translate: -16px 8px; } to { opacity: 1; scale: 1; translate: 0 0; } }
 @keyframes caret { 50% { opacity: 0; } }
-@media (max-width: 639px) {
-  .say { left: -16px; right: -16px; padding: 12px 20px 20px 36px; }
-  .say-text { font-size: 14px; line-height: 20px; }
-}
 @media (prefers-reduced-motion: reduce) {
+  .say { transition: none; }
   .say.is-in { animation: none; }
-  .is-talking .say-typed::after { animation: none; }
+  .say.is-typing .say-typed::after { animation: none; }
 }
