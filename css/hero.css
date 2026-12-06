@@ -76,3 +76,9 @@
   .say.is-in { animation: none; }
   .say.is-typing .say-typed::after { animation: none; }
 }
+
+/* penyesuaian percakapan: satu banner per waktu, hilang perlahan, mendukung emoji */
+.say { transition: opacity .9s ease; }
+.say.is-in { transition: none; }
+.say-text { font-family: Inter, 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif; }
+@media (prefers-reduced-motion: reduce) { .say { transition: none; } }
