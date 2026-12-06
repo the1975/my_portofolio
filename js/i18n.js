@@ -12,6 +12,7 @@ window.I18N = {
       } else el.textContent = text;
     });
     try { localStorage.setItem('lang', lang); } catch {}
+    document.dispatchEvent(new CustomEvent('langchange', { detail: lang }));
   },
   init() {
     let saved = null;
