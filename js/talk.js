@@ -1,9 +1,19 @@
-// Mesin percakapan karakter: satu banner di dalam foto, bergantian, kalimat diketik dengan emote pixel.
+// Mesin percakapan karakter: satu banner di luar foto (kiri wajah), buntut menunjuk ke wajah, kalimat diketik dengan emote pixel.
 const talkStage = document.getElementById('sayStage');
 if (talkStage) {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const figure = talkStage.closest('figure');
-  const BG = '<svg class="say-bg" viewBox="0 0 320 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="28,14 300,8 292,92 20,96" fill="#1C1C1C"/><polygon points="34,70 2,104 48,90" fill="#1C1C1C"/><polygon points="296,30 332,-8 304,76" fill="#F4F3EE" stroke="#1C1C1C" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>';
+  const BG = '<svg class="say-bg" viewBox="0 0 320 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="28,14 300,8 292,92 20,96" fill="#1C1C1C"/><polygon points="296,30 332,-8 304,76" fill="#F4F3EE" stroke="#1C1C1C" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>';
+  const NS = 'http://www.w3.org/2000/svg';
+  const tail = document.createElementNS(NS, 'svg');
+  tail.setAttribute('class', 'say-tail');
+  const tailPoly = document.createElementNS(NS, 'polygon');
+  tailPoly.setAttribute('fill', '#1C1C1C');
+  tailPoly.setAttribute('stroke', '#F4F3EE');
+  tailPoly.setAttribute('stroke-width', '2');
+  tailPoly.setAttribute('stroke-linejoin', 'round');
+  tail.appendChild(tailPoly);
+  talkStage.appendChild(tail);
   const box = document.createElement('div');
   box.className = 'say';
   box.innerHTML = BG + '<span class="say-tag"><span class="say-tag-t"></span></span><p class="say-text"><span class="say-ghost" aria-hidden="true"></span><span class="say-typed"></span></p>';
@@ -34,6 +44,16 @@ if (talkStage) {
   let step = 0, round = 0, beat = 0, lastPos = 0, wait = 0, typer = 0, heroOn = true;
   const data = () => TALK[document.documentElement.lang] || TALK.en;
 
+  // buntut: dari sisi kanan banner menuju pipi/mulut karakter
+  const placeTail = () => {
+    const W = talkStage.offsetWidth, H = talkStage.offsetHeight;
+    const tx = W * 0.17, ty = H * 0.47;
+    const bx = box.offsetLeft + box.offsetWidth * 0.86;
+    const top = box.offsetTop, bottom = top + box.offsetHeight;
+    const yc = Math.max(top + 24, Math.min(bottom - 24, ty));
+    tailPoly.setAttribute('points', bx + ',' + (yc - 12) + ' ' + tx + ',' + ty + ' ' + bx + ',' + (yc + 12));
+  };
+
   const pick = () => {
     const d = data();
     if (step < d.intro.length) { const i = step; step += 1; return { kind: 'intro', item: d.intro[i], pos: introPos[i] }; }
@@ -57,6 +77,7 @@ if (talkStage) {
   const hide = () => {
     clearTimeout(wait);
     box.classList.remove('is-in', 'is-typing');
+    tail.classList.remove('is-in');
     wait = setTimeout(show, 1500);
   };
   const show = () => {
@@ -69,7 +90,9 @@ if (talkStage) {
     tagEl.textContent = line.item[0];
     ghostEl.innerHTML = render(us);
     typedEl.innerHTML = '';
+    placeTail();
     box.classList.add('is-in');
+    tail.classList.add('is-in');
     document.dispatchEvent(new CustomEvent('hero:say', { detail: { kind: line.kind, tag: line.item[0], text: line.item[1], pos: line.pos } }));
     if (calm) { typedEl.innerHTML = ghostEl.innerHTML; return; }
     box.classList.add('is-typing');
@@ -86,8 +109,8 @@ if (talkStage) {
       }
     }, 32);
   };
-  const play = () => { stop(); step = 0; round = 0; beat = 0; box.className = 'say'; wait = setTimeout(show, 400); };
-  const pause = () => { stop(); box.className = 'say'; };
+  const play = () => { stop(); step = 0; round = 0; beat = 0; box.className = 'say'; tail.classList.remove('is-in'); wait = setTimeout(show, 400); };
+  const pause = () => { stop(); box.className = 'say'; tail.classList.remove('is-in'); };
   const resume = () => { clearTimeout(wait); wait = setTimeout(show, 600); };
 
   box.addEventListener('click', () => {
@@ -96,6 +119,7 @@ if (talkStage) {
     if (box.classList.contains('is-typing')) { stop(); typedEl.innerHTML = ghostEl.innerHTML; wait = setTimeout(hide, 900); } else hide();
   });
   document.addEventListener('langchange', play);
+  window.addEventListener('resize', placeTail);
   document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); else if (heroOn) resume(); });
   const home = document.getElementById('home');
   if (home && 'IntersectionObserver' in window) {
