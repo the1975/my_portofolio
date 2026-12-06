@@ -107,3 +107,12 @@
 }
 .say-tail.is-in { opacity: 1; transition: none; }
 @media (prefers-reduced-motion: reduce) { .say-tail { transition: none; } }
+
+/* bubble dekat wajah: atas atau samping, buntut bergerigi bergaya Persona */
+.say-bg { transform: none; }
+.say--1 { top: auto; bottom: calc(100% + 16px); left: -120px; right: auto; --r: -2deg; }
+.say--2 { top: 4%; right: calc(100% + 24px); left: auto; bottom: auto; --r: 1.5deg; }
+.say--3 { top: 30%; right: calc(100% + 24px); left: auto; bottom: auto; --r: -1.5deg; }
+.say--4 { top: 22%; right: calc(100% + 24px); left: auto; bottom: auto; width: 156px; --r: 2deg; }
+.say-tag { clip-path: polygon(14px 0, 100% 0, calc(100% - 12px) 100%, 6px 100%, 10px 70%, 0 62%, 8px 40%, 2px 22%); }
+.say-tag::before { clip-path: polygon(12px 0, 100% 0, calc(100% - 11px) 100%, 4px 100%, 8px 70%, 0 62%, 6px 40%, 1px 22%); }
