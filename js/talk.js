@@ -1,74 +1,4 @@
-// Percakapan karakter ala komik: satu banner muncul bergantian dan "ngegosipin" Leo.
-// Tiap baris = [tulisan di kotak putih, kalimat]. Tambah atau ubah kalimat di sini.
-const TALK = {
-  en: {
-    intro: [
-      ['HELLO', 'Welcome! 😀'],
-      ['HELLO', "Make yourself at home, okay? I promise I'm friendly. Mostly. 😉"],
-      ['PSST', 'Oh? Are you curious about Leo? 👀'],
-      ['PSST', "Fine, I'll tell you. But you didn't hear it from me! 🤫"]
-    ],
-    skill: [
-      ['SYSTEMS THINKING', "Honestly, Leo won't write a single line before he sees the whole picture. Annoyingly organized. 🗺️"],
-      ['PROBLEM SOLVING', 'Big problem? He just chops it into tiny pieces and fixes them one by one. Show-off. 🧩'],
-      ['TEAMWORK', "He's actually great with people! He learned it running village events. Don't tell him I said that. 🤝"],
-      ['FAST LEARNER', "New tool? He reads the docs, breaks it, then fixes it. That's his whole method. 📚"],
-      ['ATTENTION TO DETAIL', 'He notices a 1-pixel misalignment from across the room. Seriously. Kind of scary. 🔍']
-    ],
-    hobby: [
-      ['MUSIC', 'He codes with headphones on and Arctic Monkeys on repeat. Cool, I guess? 🎧'],
-      ['WEEKEND BUILDS', 'Weekends? Side projects. Always side projects. Does that guy ever rest?! 🛠️'],
-      ['DATA', 'He gets weirdly excited about messy datasets. Weird, right? 📊']
-    ],
-    random: [
-      ['BTW', 'One missing semicolon. Three hours. And he STILL talks about it! 😭'],
-      ['COMPLAINT', "His CSS only behaves when nobody's watching. Ugh! 🙃"],
-      ['RANDOM', "He keeps 47 browser tabs open and says they're all important. All of them. 🗂️"],
-      ['BTW', 'He says "five more minutes" about everything. Everything! ⏰'],
-      ['COMPLAINT', 'The coffee is cold again. Classic Leo. ☕']
-    ],
-    tease: [
-      ['HEY', 'Hm? Still here? 😏 Interested in me, or in Leo?'],
-      ['HMM', "You haven't scrolled at all, you know... am I that interesting? 😳"],
-      ['PSST', "Okay, okay, I know I'm charming. But there's so much more below! 👇"],
-      ['REAL TALK', "Seriously, scroll down. Leo's projects are way better than my chatter. 😤"]
-    ]
-  },
-  id: {
-    intro: [
-      ['HALO', 'Selamat datang! 😀'],
-      ['HALO', 'Anggap aja rumah sendiri, ya. Aku ramah kok. Kebanyakan. 😉'],
-      ['PSST', 'Oh? Kamu penasaran sama Leo ya? 👀'],
-      ['PSST', 'Ya udah, aku cerita. Tapi jangan bilang-bilang ya! 🤫']
-    ],
-    skill: [
-      ['BERPIKIR SISTEM', 'Jujur, Leo nggak bakal nulis satu baris pun sebelum lihat gambaran besarnya. Rapi banget, nyebelin. 🗺️'],
-      ['PEMECAHAN MASALAH', 'Masalah gede? Dipecah kecil-kecil, diberesin satu-satu. Sok jago banget. 🧩'],
-      ['KERJA TIM', 'Dia tuh sebenarnya jago kerja bareng orang! Belajarnya dari ngurus acara desa. Jangan bilang dia ya. 🤝'],
-      ['CEPAT BELAJAR', 'Alat baru? Baca dokumentasi, dibongkar, terus dibenerin. Gitu aja metodenya. 📚'],
-      ['TELITI', 'Geser satu pixel aja dia sadar dari jauh. Serius. Agak serem. 🔍']
-    ],
-    hobby: [
-      ['MUSIK', 'Ngoding sambil pakai headphone, Arctic Monkeys diputar ulang terus. Keren sih, kayaknya. 🎧'],
-      ['WEEKEND BUILDS', 'Akhir pekan? Proyek sampingan. Selalu proyek sampingan. Dia nggak pernah istirahat apa?! 🛠️'],
-      ['DATA', 'Anehnya dia senang banget lihat data yang berantakan. Aneh kan? 📊']
-    ],
-    random: [
-      ['BTW', 'Kurang satu titik koma. Tiga jam. Dan dia MASIH bahas itu! 😭'],
-      ['CURHAT', 'CSS-nya cuma nurut kalau nggak diawasi. Ih! 🙃'],
-      ['RANDOM', 'Tab browsernya ada 47 dan katanya semuanya penting. Semuanya. 🗂️'],
-      ['BTW', 'Selalu bilang "lima menit lagi" soal apa pun. Apa pun! ⏰'],
-      ['CURHAT', 'Kopinya dingin lagi. Khas Leo. ☕']
-    ],
-    tease: [
-      ['HEI', 'Hm? Masih di sini? 😏 Tertarik sama aku, atau sama Leo?'],
-      ['HMM', 'Kamu belum scroll sama sekali lho... aku semenarik itu ya? 😳'],
-      ['PSST', 'Iya iya, aku tahu aku memikat. Tapi di bawah masih banyak yang harus kamu lihat! 👇'],
-      ['JUJUR', 'Serius, scroll ke bawah. Proyek Leo jauh lebih keren dari ocehanku. 😤']
-    ]
-  }
-};
-
+// Mesin percakapan karakter: satu banner di dalam foto, bergantian, kalimat diketik dengan emote pixel.
 const talkStage = document.getElementById('sayStage');
 if (talkStage) {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -82,14 +12,27 @@ if (talkStage) {
   const ghostEl = box.querySelector('.say-ghost');
   const typedEl = box.querySelector('.say-typed');
 
-  const kinds = ['skill', 'hobby', 'random'];
-  const introPos = [2, 2, 1, 3];
-  const pointer = { skill: 0, hobby: 0, random: 0, tease: 0 };
-  let step = 0, round = 0, beat = 0, lastPos = 0, wait = 0, typer = 0, heroOn = true;
-  const data = () => TALK[document.documentElement.lang] || TALK.en;
+  const isTok = (s) => /^:[a-z]+:$/.test(s);
+  const emote = (name) => {
+    if (!ART[name]) return '';
+    let r = '';
+    ART[name].split('/').forEach((row, y) => {
+      for (let x = 0; x < row.length; x += 1) if (row[x] !== '.') r += '<rect x="' + x + '" y="' + y + '" width="1" height="1" fill="' + PAL[row[x]] + '"/>';
+    });
+    return '<svg class="px" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true">' + r + '</svg>';
+  };
   const split = (s) => (window.Intl && Intl.Segmenter)
     ? Array.from(new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(s), (x) => x.segment)
     : Array.from(s);
+  const units = (s) => s.split(/(:[a-z]+:)/).filter(Boolean).flatMap((p) => (isTok(p) ? [p] : split(p)));
+  const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const render = (us) => us.map((u) => (isTok(u) ? emote(u.slice(1, -1)) : esc(u))).join('');
+
+  const cycle = ['skill', 'mini', 'hobby', 'random', 'mini', 'rant'];
+  const introPos = [2, 2, 1, 3];
+  const pointer = { skill: 0, hobby: 0, random: 0, tease: 0, rant: 0, mini: 0 };
+  let step = 0, round = 0, beat = 0, lastPos = 0, wait = 0, typer = 0, heroOn = true;
+  const data = () => TALK[document.documentElement.lang] || TALK.en;
 
   const pick = () => {
     const d = data();
@@ -98,11 +41,11 @@ if (talkStage) {
     const idle = performance.now() > 25000 && window.scrollY < 80;
     let kind;
     if (idle && beat % 2 === 0) kind = 'tease';
-    else { kind = kinds[round % kinds.length]; round += 1; }
+    else { kind = cycle[round % cycle.length]; round += 1; }
     const list = d[kind];
     const item = list[pointer[kind] % list.length];
     pointer[kind] += 1;
-    let pos = kind === 'skill' ? 1 : kind === 'hobby' ? 2 : 0;
+    let pos = kind === 'skill' ? 1 : kind === 'hobby' ? 2 : kind === 'mini' ? 4 : 0;
     if (!pos) { const opts = [1, 2, 3].filter((p) => p !== lastPos); pos = opts[Math.floor(Math.random() * opts.length)]; }
     return { kind, item, pos };
   };
@@ -120,26 +63,26 @@ if (talkStage) {
     stop();
     const line = pick();
     lastPos = line.pos;
-    box.className = 'say say--' + line.pos;
+    const us = units(line.item[1]);
+    box.className = 'say say--' + line.pos + (line.item[0] ? '' : ' no-tag');
     void box.offsetWidth;
     tagEl.textContent = line.item[0];
-    ghostEl.textContent = line.item[1];
-    typedEl.textContent = '';
+    ghostEl.innerHTML = render(us);
+    typedEl.innerHTML = '';
     box.classList.add('is-in');
     document.dispatchEvent(new CustomEvent('hero:say', { detail: { kind: line.kind, tag: line.item[0], text: line.item[1], pos: line.pos } }));
-    if (calm) { typedEl.textContent = line.item[1]; return; }
-    const chars = split(line.item[1]);
+    if (calm) { typedEl.innerHTML = ghostEl.innerHTML; return; }
     box.classList.add('is-typing');
     figure.classList.add('is-talking');
     let n = 0;
     typer = setInterval(() => {
       n += 1;
-      typedEl.textContent = chars.slice(0, n).join('');
-      if (n >= chars.length) {
+      typedEl.innerHTML = render(us.slice(0, n));
+      if (n >= us.length) {
         clearInterval(typer);
         figure.classList.remove('is-talking');
         box.classList.remove('is-typing');
-        wait = setTimeout(hide, 1800 + chars.length * 35);
+        wait = setTimeout(hide, 1800 + us.length * 35);
       }
     }, 32);
   };
@@ -150,7 +93,7 @@ if (talkStage) {
   box.addEventListener('click', () => {
     if (calm) { show(); return; }
     if (!box.classList.contains('is-in')) return;
-    if (box.classList.contains('is-typing')) { stop(); typedEl.textContent = ghostEl.textContent; wait = setTimeout(hide, 900); } else hide();
+    if (box.classList.contains('is-typing')) { stop(); typedEl.innerHTML = ghostEl.innerHTML; wait = setTimeout(hide, 900); } else hide();
   });
   document.addEventListener('langchange', play);
   document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); else if (heroOn) resume(); });

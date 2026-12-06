@@ -82,3 +82,14 @@
 .say.is-in { transition: none; }
 .say-text { font-family: Inter, 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif; }
 @media (prefers-reduced-motion: reduce) { .say { transition: none; } }
+
+/* kerapian: banner di dalam foto, gelembung mini, emote pixel */
+.say-stage { overflow: hidden; border-radius: 12px; }
+.say { width: 296px; }
+.say--1 { top: 20px; left: 12px; right: auto; bottom: auto; --r: -2deg; }
+.say--2 { top: auto; left: auto; right: 12px; bottom: 16px; --r: 1.5deg; }
+.say--3 { top: auto; left: 12px; right: auto; bottom: 16px; --r: -1.5deg; }
+.say--4 { top: 30%; left: auto; right: 12px; bottom: auto; width: 156px; padding: 14px 32px 18px 28px; --r: 2deg; }
+.say.no-tag { padding-top: 16px; }
+.say.no-tag .say-tag { display: none; }
+.px { display: inline-block; width: 24px; height: 24px; margin: 0 2px; vertical-align: -6px; }
