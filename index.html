@@ -75,47 +75,42 @@
     <section id="about" class="px-4 py-24 md:px-8 md:py-32">
       <div class="mx-auto max-w-6xl">
         <header class="rv mb-12 md:mb-16">
-          <p class="font-mono text-xs uppercase tracking-widest text-sage-dark" data-i18n="about.eyebrow">01 / About me</p>
           <h2 class="mt-4 font-pixel text-5xl font-bold tracking-tight md:text-6xl" data-i18n="about.title">About.</h2>
         </header>
 
-        <div class="grid gap-4 md:grid-cols-12 md:gap-6">
-          <figure class="rv group flex flex-col md:col-span-4 md:row-span-2">
-            <div class="hero-frame relative aspect-[4/5] overflow-hidden rounded-xl border-2 border-ink bg-sage-light shadow-[0_8px_24px_rgba(28,28,28,0.08)] md:aspect-auto md:flex-1">
-              <img src="img/profil/about.jpg" alt="Leonardo" width="640" height="800" loading="lazy" onerror="this.style.display='none'"
-                   class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105">
-            </div>
-            <figcaption class="mt-4 text-center font-mono text-xs uppercase tracking-widest text-ink">Leonardo Y. — East Java, ID</figcaption>
+        <div class="ab">
+          <figure class="rv ab-photo">
+            <span class="ab-back" aria-hidden="true"></span>
+            <div class="ab-frame"><div class="ab-img"><img src="img/profil/about.jpg" alt="Leonardo" width="640" height="800" loading="lazy" onerror="this.style.display='none'"></div></div>
           </figure>
-
-          <article class="rv persona md:col-span-8" style="--d:100ms">
-            <div class="persona-body">
-              <p class="text-xl font-medium leading-snug md:text-2xl" data-i18n="about.bio">Information Systems student focused on fullstack web development and data processing. I turn real problems into clean, working systems.</p>
-              <div class="persona-meta mt-8 flex flex-wrap gap-x-8 gap-y-2 pt-4 font-mono text-xs uppercase tracking-widest">
-                <span>UNP Kediri</span>
-                <span>Fullstack &amp; Data</span>
-                <span data-i18n="about.since">2025 — Now</span>
+          <div class="ab-right">
+            <article class="rv ab-bio" style="--d:100ms">
+              <span class="ab-bio-back" aria-hidden="true"></span>
+              <div class="ab-bio-in">
+                <span class="ab-tag ab-tag--sage" data-i18n="about.tag">Profile</span>
+                <p class="ab-bio-text" data-i18n="about.bio">Information Systems student focused on fullstack web development and data processing. I turn real problems into clean, working systems.</p>
+                <div class="ab-meta"><span>UNP Kediri</span><span>Fullstack &amp; Data</span><span data-i18n="about.since">2025 — Now</span></div>
               </div>
+            </article>
+            <div class="ab-row">
+              <article class="rv ab-card ab-tech" style="--d:200ms">
+                <div class="ab-shape">
+                  <p class="ab-h"><span data-i18n="about.stack">Stack</span><em id="stackCount"></em></p>
+                  <ul id="stackList"></ul>
+                </div>
+              </article>
+              <article class="rv ab-card ab-focus" style="--d:300ms">
+                <div class="ab-shape">
+                  <span class="ab-tag ab-tag--paper" data-i18n="about.focus">Focus</span>
+                  <ul class="ab-list">
+                    <li class="ab-item"><span class="ab-num">01</span><span data-i18n="about.focus1">Web Development</span></li>
+                    <li class="ab-item"><span class="ab-num">02</span><span data-i18n="about.focus2">Data Processing</span></li>
+                    <li class="ab-item"><span class="ab-num">03</span><span data-i18n="about.focus3">System Design</span></li>
+                  </ul>
+                </div>
+              </article>
             </div>
-          </article>
-
-          <article class="rv slant slant-light md:col-span-4" style="--d:200ms">
-            <div class="slant-in">
-              <p class="font-mono text-xs uppercase tracking-widest text-muted" data-i18n="about.stack">Stack</p>
-              <ul id="stackList" class="mt-4 flex flex-wrap gap-2"></ul>
-            </div>
-          </article>
-
-          <article class="rv slant slant-deep md:col-span-4" style="--d:300ms">
-            <div class="slant-in">
-              <p class="font-mono text-xs uppercase tracking-widest text-muted" data-i18n="about.focus">Focus</p>
-              <ul class="mt-4 space-y-3 text-base font-medium">
-                <li class="flex items-center gap-3"><span class="h-2 w-2 bg-sage-dark" aria-hidden="true"></span><span data-i18n="about.focus1">Web Development</span></li>
-                <li class="flex items-center gap-3"><span class="h-2 w-2 bg-sage-dark" aria-hidden="true"></span><span data-i18n="about.focus2">Data Processing</span></li>
-                <li class="flex items-center gap-3"><span class="h-2 w-2 bg-sage-dark" aria-hidden="true"></span><span data-i18n="about.focus3">System Design</span></li>
-              </ul>
-            </div>
-          </article>
+          </div>
         </div>
       </div>
     </section>
