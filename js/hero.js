@@ -3,14 +3,14 @@ I18N.add({
   en: {
     'hero.eyebrow': 'Information Systems / Fullstack & Data',
     'hero.hello': "Hello, I'm",
-    'hero.sub': 'I build web apps and data systems, from a *café POS* to an *NFC check-in for a library*.',
+    'hero.sub': 'I collect and explore data, then build the web apps around it, from *scraping and EDA* to *full-stack*.',
     'hero.cta1': 'View Projects',
     'hero.cv': 'Download CV',
   },
   id: {
     'hero.eyebrow': 'Sistem Informasi / Fullstack & Data',
     'hero.hello': 'Halo, saya',
-    'hero.sub': 'Saya membangun aplikasi web dan sistem data, dari *POS untuk kafe* sampai *absen NFC untuk perpustakaan*.',
+    'hero.sub': 'Saya mengumpulkan dan menjelajahi data, lalu membangun aplikasi webnya, dari *scraping dan EDA* sampai *full-stack*.',
     'hero.cta1': 'Lihat Proyek',
     'hero.cv': 'Unduh CV',
   }
