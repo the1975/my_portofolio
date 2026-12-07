@@ -58,38 +58,37 @@ if (talkStage) {
     ];
   };
 
-  // bubble = satu siluet: badan miring + buntut bergerigi yang tumbuh dari sisi kanan menuju wajah
+  // bubble = template p5-dialogue (dicerminkan): badan miring, spike memanjang ke wajah, kotak teks = area teks template
   const TARGET = { 2: [0.2, 0.4], 3: [0.19, 0.5], 4: [0.19, 0.46] };
-  const poly = (p) => p.map((v) => v[0].toFixed(1) + ',' + v[1].toFixed(1)).join(' ');
-  const shape = (pts, fill, extra) => '<polygon points="' + poly(pts) + '" fill="' + fill + '" ' + (extra || '') + '/>';
+  const BODY = [[128, 96], [686, 54], [712, 204], [160, 162], [138, 180], [98, 146], [78, 160], [42, 124], [78, 132], [86, 114], [118, 130]];
+  const NAMEBOX = [[32, 108], [88, 80], [76, 62], [294, 14], [326, 62], [142, 92], [148, 103]];
+  const FLAG = [[608, 176], [718, 86], [774, 132]];
+  const pts = (a) => a.map((v) => v[0].toFixed(1) + ',' + v[1].toFixed(1)).join(' ');
   const draw = (pos, hasTag) => {
     const W = talkStage.offsetWidth, H = talkStage.offsetHeight;
     const L = box.offsetLeft, Tp = box.offsetTop, w = box.offsetWidth, h = box.offsetHeight;
-    const R = L + w, B = Tp + h;
-    const ex = (y) => R - 6 + (6 * (y - Tp)) / (h - 12);
-    const yA = B - 54, yC = B - 20;
-    const A = [ex(yA), yA], C = [ex(yC), yC];
-    const M = [(A[0] + C[0]) / 2, (A[1] + C[1]) / 2];
-    const tip = [W * TARGET[pos][0], H * TARGET[pos][1]];
-    const dx = tip[0] - M[0], dy = tip[1] - M[1], len = Math.hypot(dx, dy) || 1;
-    const px = dy / len, py = -dx / len;
-    const q = (s) => [M[0] + dx * s[0] + px * s[1], M[1] + dy * s[0] + py * s[1]];
-    const upper = [[0.2, 22], [0.34, 9], [0.5, 16], [0.66, 4]].map(q);
-    const lower = [[0.58, -9], [0.42, -2], [0.28, -19], [0.14, -12]].map(q);
-    const body = [[L + 10, Tp + 10], [R - 6, Tp], A].concat(upper, [tip], lower, [C, [R, B - 12], [L, B]]);
-    const cx = (L + R) / 2, cy = (Tp + B) / 2, sx = (w - 20) / w, sy = (h - 20) / h;
-    const inner = [[L + 10, Tp + 10], [R - 6, Tp], [R, B - 12], [L, B]].map((v) => [cx + (v[0] - cx) * sx, cy + (v[1] - cy) * sy]);
-    const edge = 'stroke="#1C1C1C" stroke-width="2" stroke-linejoin="round"';
-    let out = '<polygon points="' + poly(body) + '" transform="translate(5 5)" fill="rgba(28,28,28,0.2)"/>';
-    out += shape(body, '#1C1C1C', 'stroke="#F4F3EE" stroke-width="3" stroke-linejoin="miter"');
-    out += '<polygon points="' + poly(inner) + '" fill="none" stroke="#F4F3EE" stroke-width="2"/>';
-    out += shape([[R - 34, Tp + 2], [R + 10, Tp - 28], [R - 6, Tp + 30]], '#F4F3EE', edge);
+    if (!w || !h) return;
+    const sx = w / 424, sy = h / 97, k = Math.max(0.45, Math.min(1, (sx + sy) / 2));
+    const T = (v) => [L + (600 - v[0]) * sx, Tp + (v[1] - 92) * sy];
+    const body = BODY.map(T);
+    const d = [W * TARGET[pos][0] - body[7][0], H * TARGET[pos][1] - body[7][1]];
+    for (let i = 4; i < 11; i += 1) {
+      const t = Math.max(0, Math.min(1, (160 - BODY[i][0]) / 118));
+      body[i] = [body[i][0] + d[0] * t, body[i][1] + d[1] * t];
+    }
+    const P = pts(body);
+    const m = 'stroke-linejoin="miter" stroke-miterlimit="5"';
+    let out = '<polygon points="' + P + '" fill="#0d0d0d" stroke="#0d0d0d" stroke-width="' + 20 * k + '" ' + m + '/>';
+    out += '<polygon points="' + P + '" fill="#fff" stroke="#fff" stroke-width="' + 10 * k + '" ' + m + '/>';
+    out += '<polygon points="' + P + '" fill="#0d0d0d"/>';
+    const edge = 'fill="#fff" stroke="#0d0d0d" stroke-width="' + 9 * k + '" stroke-linejoin="miter" stroke-miterlimit="6"';
+    out += '<polygon points="' + pts(FLAG.map(T)) + '" ' + edge + '/>';
     if (hasTag) {
-      const x0 = L + 8, y0 = Tp - 20, tw = tagBox.offsetWidth;
-      out += shape([[x0 + 16, y0 + 26], [x0 + 44, y0 + 24], [x0 + 32, y0 + 38], [x0 + 42, y0 + 40], [x0 + 22, y0 + 58], [x0 + 28, y0 + 42], [x0 + 18, y0 + 40]], '#F4F3EE', edge);
-      out += shape([[x0 + 10, y0], [x0 + tw, y0 - 4], [x0 + tw - 10, y0 + 28], [x0, y0 + 28]], '#F4F3EE', edge);
-    } else {
-      out += shape([[L + 8, Tp + 6], [L - 24, Tp - 8], [L - 8, Tp + 12], [L - 32, Tp + 26], [L + 10, Tp + 30]], '#F4F3EE', edge);
+      out += '<polygon points="' + pts(NAMEBOX.map(T)) + '" ' + edge + '/>';
+      const c = T([205, 56]), a = T([294, 14]), b = T([76, 62]);
+      tagBox.style.left = (c[0] - L - tagBox.offsetWidth / 2) + 'px';
+      tagBox.style.top = (c[1] - Tp - tagBox.offsetHeight / 2) + 'px';
+      tagBox.style.transform = 'rotate(' + (Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI).toFixed(1) + 'deg)';
     }
     art.innerHTML = out;
   };
@@ -116,7 +115,7 @@ if (talkStage) {
     }
     lastPos = pos; curPos = pos; curTag = !!line.item[0];
     const us = units(line.item[1]);
-    box.className = 'say say--' + pos + (curTag ? '' : ' no-tag');
+    box.className = 'say say--' + pos + (curTag ? '' : ' no-tag') + (!line.mini && us.length > 70 ? ' say--lg' : '');
     void box.offsetWidth;
     tagEl.textContent = line.item[0];
     ghostEl.innerHTML = render(us);

@@ -129,3 +129,13 @@
 .say.no-tag { padding: 18px 28px 20px 24px; }
 .say-tag { left: 8px; top: -20px; height: 28px; padding: 0 16px; background: none; clip-path: none; transform: none; }
 .say-tag::before { content: none; }
+
+/* bubble template p5-dialogue: kotak teks = area teks template, badan SVG digambar di sekelilingnya */
+.say { width: 200px; min-height: 64px; padding: 0; display: flex; align-items: center; }
+.say.no-tag { padding: 0; }
+.say--lg { width: 264px; }
+.say--2 { top: 8%; right: calc(100% + 40px); }
+.say--3 { top: 34%; right: calc(100% + 40px); }
+.say--4 { top: 24%; right: calc(100% + 40px); width: 132px; min-height: 40px; }
+.say-text { width: 100%; }
+.say-art { filter: drop-shadow(5px 6px 0 rgba(13, 13, 13, .22)); }
