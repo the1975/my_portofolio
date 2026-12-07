@@ -1,24 +1,18 @@
-// Mesin percakapan karakter: bubble di luar foto sejajar wajah, buntut bergerigi menunjuk ke wajah.
+// Mesin percakapan karakter: bubble di samping wajah, badan + buntut satu siluet utuh (SVG), kalimat diketik dengan emote pixel.
 // Putaran bertema: intro -> skill -> personality -> di luar topik, tiap tema dipisah jeda diam 5-7 detik.
 const talkStage = document.getElementById('sayStage');
 if (talkStage) {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const figure = talkStage.closest('figure');
   const NS = 'http://www.w3.org/2000/svg';
-  const BG = '<svg class="say-bg" viewBox="0 0 320 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="24,16 304,6 296,90 14,98" fill="#1C1C1C"/><polygon points="300,24 330,-12 312,70" fill="#F4F3EE" stroke="#1C1C1C" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>';
-  const tail = document.createElementNS(NS, 'svg');
-  tail.setAttribute('class', 'say-tail');
-  const tailPoly = document.createElementNS(NS, 'polygon');
-  tailPoly.setAttribute('fill', '#1C1C1C');
-  tailPoly.setAttribute('stroke', '#F4F3EE');
-  tailPoly.setAttribute('stroke-width', '2');
-  tailPoly.setAttribute('stroke-linejoin', 'round');
-  tail.appendChild(tailPoly);
-  talkStage.appendChild(tail);
+  const art = document.createElementNS(NS, 'svg');
+  art.setAttribute('class', 'say-art');
+  talkStage.appendChild(art);
   const box = document.createElement('div');
   box.className = 'say';
-  box.innerHTML = BG + '<span class="say-tag"><span class="say-tag-t"></span></span><p class="say-text"><span class="say-ghost" aria-hidden="true"></span><span class="say-typed"></span></p>';
+  box.innerHTML = '<span class="say-tag"><span class="say-tag-t"></span></span><p class="say-text"><span class="say-ghost" aria-hidden="true"></span><span class="say-typed"></span></p>';
   talkStage.appendChild(box);
+  const tagBox = box.querySelector('.say-tag');
   const tagEl = box.querySelector('.say-tag-t');
   const ghostEl = box.querySelector('.say-ghost');
   const typedEl = box.querySelector('.say-typed');
@@ -43,7 +37,7 @@ if (talkStage) {
   const pointer = { skill: 0, persona: 0, opener: 0, rant: 0, tease: 0 };
   const GAP = 1500;                                   // jeda antar kalimat dalam satu tema (ms)
   const SILENCE = () => 5000 + Math.random() * 2000;  // jeda diam antar tema: 5-7 detik
-  let queue = [], bi = 0, introDone = false, lastPos = 0, curPos = 1, wait = 0, typer = 0, heroOn = true;
+  let queue = [], bi = 0, introDone = false, lastPos = 0, curPos = 2, curTag = false, wait = 0, typer = 0, heroOn = true;
   const data = () => TALK[document.documentElement.lang] || TALK.en;
   const take = (list, key, n) => {
     const out = [];
@@ -64,20 +58,40 @@ if (talkStage) {
     ];
   };
 
-  // buntut bergerigi: dari banner menuju wajah (dahi untuk slot atas, pipi/mulut untuk slot samping)
-  const TARGET = { 1: [0.38, 0.2], 2: [0.2, 0.4], 3: [0.19, 0.5], 4: [0.19, 0.46] };
-  const placeTail = (pos) => {
+  // bubble = satu siluet: badan miring + buntut bergerigi yang tumbuh dari sisi kanan menuju wajah
+  const TARGET = { 2: [0.2, 0.4], 3: [0.19, 0.5], 4: [0.19, 0.46] };
+  const poly = (p) => p.map((v) => v[0].toFixed(1) + ',' + v[1].toFixed(1)).join(' ');
+  const shape = (pts, fill, extra) => '<polygon points="' + poly(pts) + '" fill="' + fill + '" ' + (extra || '') + '/>';
+  const draw = (pos, hasTag) => {
     const W = talkStage.offsetWidth, H = talkStage.offsetHeight;
-    const tx = W * TARGET[pos][0], ty = H * TARGET[pos][1];
-    const left = box.offsetLeft, top = box.offsetTop, w = box.offsetWidth, h = box.offsetHeight;
-    const rx = pos === 1 ? left + w * 0.78 : left + w - 12;
-    const ry = pos === 1 ? top + h - 8 : top + h * 0.64;
-    const dx = tx - rx, dy = ty - ry, len = Math.hypot(dx, dy) || 1;
-    const px = -dy / len, py = dx / len;
-    const at = (t, o) => (rx + dx * t + px * o).toFixed(1) + ',' + (ry + dy * t + py * o).toFixed(1);
-    const up = [[0, 14], [0.26, 20], [0.4, 8], [0.56, 14], [0.72, 4]];
-    const lo = [[0.62, -9], [0.46, -3], [0.32, -16], [0.16, -9], [0, -14]];
-    tailPoly.setAttribute('points', up.map((p) => at(p[0], p[1])).concat([at(1, 0)], lo.map((p) => at(p[0], p[1]))).join(' '));
+    const L = box.offsetLeft, Tp = box.offsetTop, w = box.offsetWidth, h = box.offsetHeight;
+    const R = L + w, B = Tp + h;
+    const ex = (y) => R - 6 + (6 * (y - Tp)) / (h - 12);
+    const yA = B - 54, yC = B - 20;
+    const A = [ex(yA), yA], C = [ex(yC), yC];
+    const M = [(A[0] + C[0]) / 2, (A[1] + C[1]) / 2];
+    const tip = [W * TARGET[pos][0], H * TARGET[pos][1]];
+    const dx = tip[0] - M[0], dy = tip[1] - M[1], len = Math.hypot(dx, dy) || 1;
+    const px = dy / len, py = -dx / len;
+    const q = (s) => [M[0] + dx * s[0] + px * s[1], M[1] + dy * s[0] + py * s[1]];
+    const upper = [[0.2, 22], [0.34, 9], [0.5, 16], [0.66, 4]].map(q);
+    const lower = [[0.58, -9], [0.42, -2], [0.28, -19], [0.14, -12]].map(q);
+    const body = [[L + 10, Tp + 10], [R - 6, Tp], A].concat(upper, [tip], lower, [C, [R, B - 12], [L, B]]);
+    const cx = (L + R) / 2, cy = (Tp + B) / 2, sx = (w - 20) / w, sy = (h - 20) / h;
+    const inner = [[L + 10, Tp + 10], [R - 6, Tp], [R, B - 12], [L, B]].map((v) => [cx + (v[0] - cx) * sx, cy + (v[1] - cy) * sy]);
+    const edge = 'stroke="#1C1C1C" stroke-width="2" stroke-linejoin="round"';
+    let out = '<polygon points="' + poly(body) + '" transform="translate(5 5)" fill="rgba(28,28,28,0.2)"/>';
+    out += shape(body, '#1C1C1C', 'stroke="#F4F3EE" stroke-width="3" stroke-linejoin="miter"');
+    out += '<polygon points="' + poly(inner) + '" fill="none" stroke="#F4F3EE" stroke-width="2"/>';
+    out += shape([[R - 34, Tp + 2], [R + 10, Tp - 28], [R - 6, Tp + 30]], '#F4F3EE', edge);
+    if (hasTag) {
+      const x0 = L + 8, y0 = Tp - 20, tw = tagBox.offsetWidth;
+      out += shape([[x0 + 16, y0 + 26], [x0 + 44, y0 + 24], [x0 + 32, y0 + 38], [x0 + 42, y0 + 40], [x0 + 22, y0 + 58], [x0 + 28, y0 + 42], [x0 + 18, y0 + 40]], '#F4F3EE', edge);
+      out += shape([[x0 + 10, y0], [x0 + tw, y0 - 4], [x0 + tw - 10, y0 + 28], [x0, y0 + 28]], '#F4F3EE', edge);
+    } else {
+      out += shape([[L + 8, Tp + 6], [L - 24, Tp - 8], [L - 8, Tp + 12], [L - 32, Tp + 26], [L + 10, Tp + 30]], '#F4F3EE', edge);
+    }
+    art.innerHTML = out;
   };
 
   const stop = () => {
@@ -88,7 +102,7 @@ if (talkStage) {
   const hide = () => {
     clearTimeout(wait);
     box.classList.remove('is-in', 'is-typing');
-    tail.classList.remove('is-in');
+    art.classList.remove('is-in');
     wait = setTimeout(show, queue.length ? GAP : SILENCE());
   };
   const show = () => {
@@ -96,17 +110,20 @@ if (talkStage) {
     if (!queue.length) queue = build();
     const line = queue.shift();
     let pos = 4;
-    if (!line.mini) { const opts = [1, 2, 3].filter((p) => p !== lastPos); pos = opts[Math.floor(Math.random() * opts.length)]; }
-    lastPos = pos; curPos = pos;
+    if (!line.mini) {
+      const other = lastPos === 2 ? 3 : 2;
+      pos = (lastPos === 2 || lastPos === 3) && Math.random() < 0.35 ? lastPos : other;
+    }
+    lastPos = pos; curPos = pos; curTag = !!line.item[0];
     const us = units(line.item[1]);
-    box.className = 'say say--' + pos + (line.item[0] ? '' : ' no-tag');
+    box.className = 'say say--' + pos + (curTag ? '' : ' no-tag');
     void box.offsetWidth;
     tagEl.textContent = line.item[0];
     ghostEl.innerHTML = render(us);
     typedEl.innerHTML = '';
-    placeTail(pos);
+    draw(pos, curTag);
     box.classList.add('is-in');
-    tail.classList.add('is-in');
+    art.classList.add('is-in');
     document.dispatchEvent(new CustomEvent('hero:say', { detail: { kind: line.kind, tag: line.item[0], text: line.item[1], pos } }));
     if (calm) { typedEl.innerHTML = ghostEl.innerHTML; return; }
     box.classList.add('is-typing');
@@ -123,8 +140,8 @@ if (talkStage) {
       }
     }, 32);
   };
-  const play = () => { stop(); queue = []; bi = 0; introDone = false; box.className = 'say'; tail.classList.remove('is-in'); wait = setTimeout(show, 400); };
-  const pause = () => { stop(); box.className = 'say'; tail.classList.remove('is-in'); };
+  const play = () => { stop(); queue = []; bi = 0; introDone = false; box.className = 'say'; art.classList.remove('is-in'); wait = setTimeout(show, 400); };
+  const pause = () => { stop(); box.className = 'say'; art.classList.remove('is-in'); };
   const resume = () => { clearTimeout(wait); wait = setTimeout(show, 600); };
 
   box.addEventListener('click', () => {
@@ -133,7 +150,7 @@ if (talkStage) {
     if (box.classList.contains('is-typing')) { stop(); typedEl.innerHTML = ghostEl.innerHTML; wait = setTimeout(hide, 900); } else hide();
   });
   document.addEventListener('langchange', play);
-  window.addEventListener('resize', () => { if (box.classList.contains('is-in')) placeTail(curPos); });
+  window.addEventListener('resize', () => { if (box.classList.contains('is-in')) draw(curPos, curTag); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); else if (heroOn) resume(); });
   const home = document.getElementById('home');
   if (home && 'IntersectionObserver' in window) {

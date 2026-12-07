@@ -116,3 +116,16 @@
 .say--4 { top: 22%; right: calc(100% + 24px); left: auto; bottom: auto; width: 156px; --r: 2deg; }
 .say-tag { clip-path: polygon(14px 0, 100% 0, calc(100% - 12px) 100%, 6px 100%, 10px 70%, 0 62%, 8px 40%, 2px 22%); }
 .say-tag::before { clip-path: polygon(12px 0, 100% 0, calc(100% - 11px) 100%, 4px 100%, 8px 70%, 0 62%, 6px 40%, 1px 22%); }
+
+/* bubble satu siluet: badan dan buntut digambar sebagai satu bentuk SVG */
+.say-art { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 1; opacity: 0; transition: opacity .9s ease; }
+.say-art.is-in { opacity: 1; transition: opacity .2s steps(3, end); }
+.say { width: 264px; padding: 24px 40px 22px 28px; background: none; clip-path: none; filter: none; transform: none; }
+.say::before { content: none; }
+.say.is-in { animation: none; }
+.say--2 { top: 2%; right: calc(100% + 24px); left: auto; bottom: auto; }
+.say--3 { top: 28%; right: calc(100% + 24px); left: auto; bottom: auto; }
+.say--4 { top: 20%; right: calc(100% + 24px); left: auto; bottom: auto; width: 156px; }
+.say.no-tag { padding: 18px 28px 20px 24px; }
+.say-tag { left: 8px; top: -20px; height: 28px; padding: 0 16px; background: none; clip-path: none; transform: none; }
+.say-tag::before { content: none; }
