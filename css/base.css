@@ -53,3 +53,23 @@ mark.hl:nth-of-type(2) { animation-delay: 1.5s; }
 @media (prefers-reduced-motion: reduce) {
   mark.hl { animation: none; background-size: 100% 56%; }
 }
+
+/* About: foto = bingkai hero; bio, teknologi, fokus = panel miring ala Persona (bentuk dan padding sama) */
+.persona, .slant { position: relative; display: flex; filter: drop-shadow(4px 4px 0 rgba(28, 28, 28, .2)); }
+.persona-body, .slant-in {
+  position: relative; isolation: isolate; flex: 1; padding: 24px; background: #1C1C1C; color: #F4F3EE;
+  clip-path: polygon(0 12px, 100% 0, calc(100% - 12px) 100%, 12px calc(100% - 8px));
+}
+.slant-in::before {
+  content: ""; position: absolute; inset: 2px; z-index: -1; background: var(--fill);
+  clip-path: polygon(0 12px, 100% 0, calc(100% - 12px) 100%, 12px calc(100% - 8px));
+}
+.slant-light { --fill: #D8E2DC; color: #1C1C1C; }
+.slant-light .slant-in { color: #1C1C1C; }
+.slant-deep { --fill: #4A6B5D; }
+.slant-deep .text-muted { color: rgba(244, 243, 238, .9); }
+.slant-deep .bg-sage-dark { background: #EAE7DC; }
+.persona-meta { color: rgba(244, 243, 238, .7); border-top: 1px solid rgba(244, 243, 238, .2); }
+#stackList li { background: #F4F3EE; }
+#stackList li:hover { background: #EAE7DC; }
+@media (min-width: 768px) { .persona-body, .slant-in { padding: 32px 40px; } }
