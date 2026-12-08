@@ -71,31 +71,34 @@ mark.hl:nth-of-type(2) { animation-delay: 1.5s; }
 .ab-tag--sage { background: #4A6B5D; color: #F4F3EE; }
 .ab-tag--paper { background: #F4F3EE; color: #1C1C1C; font-weight: 700; }
 .ab-bio-text { margin: 16px 0 0; font-size: 20px; font-weight: 500; line-height: 32px; }
-.ab-meta { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 24px; padding-top: 16px; border-top: 1px solid rgba(244, 243, 238, .2); color: rgba(244, 243, 238, .7); font: 400 12px/20px 'JetBrains Mono', monospace; letter-spacing: .08em; text-transform: uppercase; }
+.ab-meta { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 24px; padding-top: 16px; border-top: 1px solid rgba(244, 243, 238, .2); color: rgba(244, 243, 238, .7); font: 400 12px/20px 'JetBrains Mono', monospace; letter-spacing: .04em; text-transform: uppercase; }
 .ab-meta span + span::before { content: "•"; margin-right: 16px; }
 .ab-row { display: grid; gap: 24px; margin-top: 24px; }
 .ab-card { position: relative; filter: drop-shadow(6px 6px 0 #1C1C1C); }
 .ab-shape { position: relative; isolation: isolate; height: 100%; background: #1C1C1C; clip-path: var(--poly); }
 .ab-shape::before { content: ""; position: absolute; inset: 2px; z-index: -1; background: var(--fill); clip-path: var(--poly); }
 .ab-tech { --poly: polygon(16px 32px, calc(100% - 42px) 0, 100% 100%, 0 100%); --fill: #DDE7E1; }
-.ab-tech .ab-shape { padding: 48px 28px 28px 40px; color: #1C1C1C; }
+.ab-tech .ab-shape { padding: 56px 28px 28px 44px; color: #1C1C1C; }
 .ab-focus { --poly: polygon(0 30px, 100% 0, 100% 100%, 43px 100%); --fill: #4A6B5D; }
-.ab-focus .ab-shape { padding: 48px 24px 24px 56px; color: #F4F3EE; }
-.ab-h { margin: 0; font: 700 14px/20px 'JetBrains Mono', monospace; letter-spacing: .04em; text-transform: uppercase; }
+.ab-focus .ab-shape { padding: 48px 24px 16px 60px; color: #F4F3EE; }
+.ab-h { margin: 0; font: 700 13px/20px 'JetBrains Mono', monospace; letter-spacing: .02em; text-transform: uppercase; }
 .ab-h em { margin-left: 8px; font-style: normal; font-weight: 400; color: #4A6B5D; }
-#stackList { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; }
-.ab-chip { display: inline-flex; align-items: center; height: 28px; padding: 0 16px; color: #1C1C1C; background: #F4F3EE; font: 500 13px/1 'JetBrains Mono', monospace; letter-spacing: .04em; text-transform: uppercase; clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%); }
+#stackList { display: flex; flex-wrap: wrap; gap: 10px 4px; margin: 16px 0 0; padding: 0; list-style: none; }
+.ab-chip { display: inline-flex; align-items: center; height: 28px; padding: 0 12px; color: #1C1C1C; background: #F4F3EE; font: 500 12px/1 'JetBrains Mono', monospace; letter-spacing: .02em; text-transform: uppercase; clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%); }
 .ab-list { margin: 8px 0 0; padding: 0; list-style: none; }
-.ab-item { display: flex; align-items: center; gap: 12px; height: 40px; font-size: 16px; font-weight: 500; border-bottom: 1px solid rgba(244, 243, 238, .25); }
+.ab-item { display: flex; align-items: center; gap: 8px; height: 40px; font-size: 18px; font-weight: 500; border-bottom: 1px solid rgba(244, 243, 238, .25); }
 .ab-item:last-child { border-bottom: 0; }
 .ab-num { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 34px; height: 20px; color: #F4F3EE; background: #1C1C1C; font: 500 12px/1 'JetBrains Mono', monospace; clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%); }
 @media (min-width: 768px) {
-  .ab { grid-template-columns: 1fr 2fr; }
+  .ab { grid-template-columns: 376fr 776fr; column-gap: 0; }
+  .ab-right { margin-left: -13px; }
+  #about header { margin-bottom: 44px; }
   .ab-photo { display: flex; }
   .ab-photo { --cut: 52px; }
   .ab-frame { aspect-ratio: auto; flex: 1; }
   .ab-bio-back { clip-path: polygon(33px 0, 100% 0, 100% calc(100% - 62px), 0 100%); }
   .ab-bio-in { padding: 24px 26px 64px 58px; clip-path: polygon(33px 0, 100% 0, 100% calc(100% - 62px), 0 100%); }
   .ab-bio-text { font-size: 24px; }
-  .ab-row { grid-template-columns: 13fr 10fr; gap: 8px; align-items: end; margin-top: -42px; }
+  .ab-row { grid-template-columns: 470fr 338fr; gap: 0; align-items: end; margin: -42px 0 0 -19px; }
+  .ab-focus { margin-left: -24px; }
 }
