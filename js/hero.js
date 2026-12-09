@@ -2,6 +2,8 @@
 I18N.add({
   en: {
     'hero.eyebrow': 'Information Systems / Fullstack & Data',
+    'hero.eb1': 'Information Systems',
+    'hero.eb2': '/ Fullstack & Data',
     'hero.hello': "Hello, I'm",
     'hero.sub': 'I collect and explore data, then build the web apps around it, from *scraping and EDA* to *full-stack*.',
     'hero.cta1': 'View Projects',
@@ -9,6 +11,8 @@ I18N.add({
   },
   id: {
     'hero.eyebrow': 'Sistem Informasi / Fullstack & Data',
+    'hero.eb1': 'Sistem Informasi',
+    'hero.eb2': '/ Fullstack & Data',
     'hero.hello': 'Halo, saya',
     'hero.sub': 'Saya mengumpulkan dan menjelajahi data, lalu membangun aplikasi webnya, dari *scraping dan EDA* sampai *full-stack*.',
     'hero.cta1': 'Lihat Proyek',

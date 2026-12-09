@@ -47,24 +47,23 @@
     <section id="home" class="relative flex min-h-svh items-center px-4 pb-16 pt-24 md:px-8 lg:px-12">
       <div class="mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-[480px_1fr]">
         <div class="order-2 lg:order-1">
-          <p class="reveal font-mono text-sm uppercase tracking-widest text-sage-dark" style="--d:0ms" data-i18n="hero.eyebrow">Information Systems / Fullstack &amp; Data</p>
-          <h1 class="mt-10 lg:mt-20">
+          <p class="reveal hero-eyebrow" style="--d:0ms"><span class="hero-chip" data-i18n="hero.eb1">Information Systems</span><span class="hero-eb2" data-i18n="hero.eb2">/ Fullstack &amp; Data</span></p>
+          <h1 class="hero-h1">
             <span class="reveal block text-3xl font-normal md:text-[40px] md:leading-[48px]" style="--d:100ms" data-i18n="hero.hello">Hello, I'm</span>
             <span class="reveal block font-pixel text-6xl font-bold leading-none tracking-tight md:text-7xl lg:text-[80px] xl:text-[88px]" style="--d:200ms">Leonardo.</span>
           </h1>
-          <p class="reveal mt-8 max-w-lg text-lg leading-relaxed text-ink/80 md:text-xl" style="--d:300ms" data-i18n="hero.sub" data-i18n-mark>I collect and explore data, then build the web apps around it, from scraping and EDA to full-stack.</p>
-          <div class="reveal mt-8 flex flex-wrap items-center gap-4" style="--d:400ms">
-            <a href="#projects" data-i18n="hero.cta1"
-               class="btn-pixel inline-flex h-12 items-center px-7 text-lg font-medium">View Projects</a>
-            <a id="cvBtn" href="#" target="_blank" rel="noopener" class="btn-pixel btn-pixel--ghost hidden h-12 items-center gap-3 px-7 text-lg font-medium"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span data-i18n="hero.cv">Download CV</span></a>
+          <p class="reveal hero-sub" style="--d:300ms" data-i18n="hero.sub" data-i18n-mark>I collect and explore data, then build the web apps around it, from scraping and EDA to full-stack.</p>
+          <div class="reveal hero-cta flex flex-wrap items-center gap-4" style="--d:400ms">
+            <span class="hb"><a href="#projects" class="hb-in" data-i18n="hero.cta1">View Projects</a></span>
+            <span class="hb hb--ghost"><a id="cvBtn" href="#" target="_blank" rel="noopener" class="hb-in hidden gap-3"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span data-i18n="hero.cv">Download CV</span></a></span>
           </div>
         </div>
 
         <figure class="reveal order-1 flex flex-col items-center lg:order-2 lg:items-end" style="--d:150ms">
           <div class="relative float w-64 sm:w-72 lg:w-80 xl:w-[352px]">
-            <div data-tilt class="hero-frame aspect-[4/5] overflow-hidden rounded-xl border-2 border-ink bg-sage-light shadow-[0_8px_24px_rgba(28,28,28,0.08)]">
+            <div data-tilt class="hero-photo relative"><span class="hero-back" aria-hidden="true"></span><div class="hero-frame relative aspect-[4/5] overflow-hidden border-2 border-ink bg-sage-light">
               <img src="img/profil/hero.jpg" alt="Leonardo, ilustrasi pixel" width="352" height="440" fetchpriority="high" onerror="this.style.display='none'" class="h-full w-full object-cover">
-            </div>
+            </div></div>
             <div id="sayStage" class="say-stage"></div>
           </div>
           <figcaption class="mt-6 text-center lg:w-80 xl:w-[352px] font-mono text-xs uppercase tracking-widest text-ink">East Java, ID — Portfolio</figcaption>
