@@ -19,7 +19,7 @@ const SITE = {
 const PROJECT_CATEGORIES = [
   { key: 'all', label: 'Semua' },
   { key: 'web', label: 'Web' },
-  { key: 'data', label: 'Data Processing' },
+  { key: 'data', label: 'Data' },
   { key: 'iot', label: 'IoT' },
   { key: 'statistik', label: 'Statistik' }
 ];

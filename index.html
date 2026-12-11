@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="css/tailwind.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/projects.css">
 </head>
 <body class="bg-paper font-sans text-ink antialiased">
 
@@ -114,12 +115,38 @@
       </div>
     </section>
 
+
+    <section id="projects" class="px-4 py-24 md:px-8 md:py-32">
+      <div class="mx-auto max-w-6xl">
+        <header class="rv pj-head">
+          <h2 class="font-pixel text-5xl font-bold tracking-tight md:text-6xl" data-i18n="proj.title">Projects.</h2>
+          <div id="pjFilter" class="pj-filter" role="group" aria-label="Filter"></div>
+        </header>
+
+        <div class="pj-grid">
+          <div id="pjSide" class="rv pj-side" style="--d:100ms">
+            <div id="pjList" class="pj-list" role="tablist"></div>
+            <div class="pj-ctrl">
+              <button type="button" id="pjPrev" class="pj-prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+              <span id="pjCount" class="pj-count"></span>
+              <button type="button" id="pjNext" class="pj-next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            </div>
+          </div>
+          <article id="pjPanel" class="rv pj-pn" role="tabpanel" style="--d:200ms">
+            <span class="pj-back" aria-hidden="true"></span>
+            <div id="pjCard" class="pj-card"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <script src="js/data.js"></script>
   <script src="js/i18n.js"></script>
   <script src="js/hero.js"></script>
   <script src="js/about.js"></script>
+  <script src="js/projects.js"></script>
   <script src="js/talk-data.js"></script><script src="js/talk.js"></script>
   <script src="js/core.js"></script>
   <script src="js/about-fx.js"></script>
