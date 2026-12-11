@@ -41,7 +41,7 @@ I18N.add({
       `<button type="button" role="tab" id="pj-${i}" class="pj pj--${i % 2 ? 'a' : 'b'}" data-i="${i}" aria-selected="false" aria-controls="pjPanel" tabindex="-1"><span class="pj-in"><span class="pj-n">${pad(i + 1)}</span><span class="pj-t"><span class="pj-ti">${esc(p.title)}</span><span class="pj-su">${esc(catLabel(p.category))} / ${esc(p.year)}</span></span></span><span class="pj-ar" aria-hidden="true"></span></button>`
     ).join('');
     side.classList.toggle('pj-some', shown.length > 1);
-    side.classList.toggle('pj-many', shown.length > 3);
+    side.classList.toggle('pj-many', shown.length > 4);
   };
 
   const link = (l, primary) => {
