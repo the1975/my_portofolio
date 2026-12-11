@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/hero.css">
   <link rel="stylesheet" href="css/projects.css">
+  <link rel="stylesheet" href="css/certs.css">
 </head>
 <body class="bg-paper font-sans text-ink antialiased">
 
@@ -140,6 +141,30 @@
       </div>
     </section>
 
+
+    <section id="certs" class="px-4 py-24 md:px-8 md:py-32">
+      <div class="cc-wrap">
+        <header class="rv cc-head">
+          <h2 class="font-pixel text-5xl font-bold tracking-tight md:text-6xl" data-i18n="cert.title">Certificates.</h2>
+          <div class="cc-ctrl">
+            <span id="ccCount" class="cc-count" aria-live="polite"></span>
+            <button type="button" id="ccPrev" class="cc-b cc-prev"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span></button>
+            <button type="button" id="ccNext" class="cc-b cc-b--ink cc-next"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span></button>
+          </div>
+        </header>
+
+        <div class="cc-grid">
+          <div class="rv cc-main" style="--d:100ms">
+            <span class="cc-back" aria-hidden="true"></span>
+            <div id="ccCard" class="cc-card"></div>
+          </div>
+          <div id="ccStrip" class="rv cc-strip" style="--d:200ms"></div>
+        </div>
+
+        <div id="ccProg" class="rv cc-prog" style="--d:300ms"></div>
+      </div>
+    </section>
+
   </main>
 
   <script src="js/data.js"></script>
@@ -147,6 +172,7 @@
   <script src="js/hero.js"></script>
   <script src="js/about.js"></script>
   <script src="js/projects.js"></script>
+  <script src="js/certs.js"></script>
   <script src="js/talk-data.js"></script><script src="js/talk.js"></script>
   <script src="js/core.js"></script>
   <script src="js/about-fx.js"></script>
