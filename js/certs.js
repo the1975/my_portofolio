@@ -28,7 +28,7 @@ I18N.add({
   const tagOf = (c) => esc(c.tag || t('cert.tag'));
   const idLine = (c) => [c.credId ? 'ID: ' + esc(c.credId) : '', c.date ? esc(c.date) : ''].filter(Boolean).join(' <i></i> ');
 
-  const renderCard = (animate) => {
+  const renderCard = () => {
     const c = CERTS[cur];
     const id = idLine(c);
     cardEl.innerHTML =
@@ -39,10 +39,9 @@ I18N.add({
       ((c.skills || []).length ? `<ul class="cc-tags">${c.skills.map((s) => `<li class="cc-tg">${esc(s)}</li>`).join('')}</ul>` : '') +
       (c.url ? `<div class="cc-act"><span class="cc-bw"><a class="cc-open" href="${esc(c.url)}" target="_blank" rel="noopener">${esc(t('cert.open'))}${ARROW}</a></span></div>` : '') +
       `</div>`;
-    if (animate) { cardEl.classList.remove('is-swap'); void cardEl.offsetWidth; cardEl.classList.add('is-swap'); }
   };
 
-  const renderStrip = (animate) => {
+  const renderStrip = () => {
     const rest = [];
     for (let k = 1; k < n; k++) rest.push((cur + k) % n);
     strip.innerHTML = rest.map((i, k) => {
@@ -54,7 +53,6 @@ I18N.add({
         `<span class="cc-foot">${esc(t('cert.pick'))}${ARROW}</span></span></button>`;
     }).join('');
     strip.hidden = n < 2;
-    if (animate) { strip.classList.remove('is-swap'); void strip.offsetWidth; strip.classList.add('is-swap'); }
   };
 
   const buildProg = () => {
@@ -82,14 +80,50 @@ I18N.add({
     old ? old.replaceWith(fresh) : prog.append(fresh);
   };
 
-  const select = (i, o = {}) => {
+  const EASE = 'cubic-bezier(.22, .61, .36, 1)';
+  const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let token = 0;
+
+  const draw = (i) => {
     cur = ((i % n) + n) % n;
-    renderCard(o.animate !== false);
-    renderStrip(o.animate !== false);
+    renderCard();
+    renderStrip();
     markProg();
     count.textContent = `${pad(cur + 1)} / ${pad(n)}`;
     prev.setAttribute('aria-label', t('cert.prev'));
     next.setAttribute('aria-label', t('cert.next'));
+  };
+
+  // kartu pilihan yang masih ada meluncur ke posisi barunya (bukan muncul ulang)
+  const glide = (before) => {
+    [...strip.children].forEach((el) => {
+      const old = before.get(el.dataset.i), r = el.getBoundingClientRect();
+      if (!r.width) return;
+      if (old && old.width) {
+        const dx = old.left - r.left, dy = old.top - r.top;
+        if (dx || dy) el.animate([{ translate: `${dx}px ${dy}px` }, { translate: '0 0' }], { duration: 700, easing: EASE });
+      } else {
+        el.animate([{ opacity: 0, translate: '40px 0' }, { opacity: 1, translate: '0 0' }], { duration: 700, delay: 150, easing: EASE, fill: 'backwards' });
+      }
+    });
+  };
+
+  const select = (i, o = {}) => {
+    const id = ++token;
+    if (o.animate === false || calm() || !cardEl.children.length) { draw(i); return; }
+    // 1) isi lama memudar pelan ke kiri  2) isi baru masuk dari kanan
+    [...cardEl.children].forEach((el) => el.animate(
+      [{ opacity: 1, translate: '0 0' }, { opacity: 0, translate: '-16px 0' }],
+      { duration: 200, easing: 'ease-in', fill: 'forwards' }));
+    setTimeout(() => {
+      if (id !== token) return;
+      const before = new Map([...strip.children].map((el) => [el.dataset.i, el.getBoundingClientRect()]));
+      draw(i);
+      [...cardEl.children].forEach((el) => el.animate(
+        [{ opacity: 0, translate: '20px 0' }, { opacity: 1, translate: '0 0' }],
+        { duration: 600, easing: EASE, fill: 'backwards' }));
+      glide(before);
+    }, 200);
   };
 
   // putar otomatis: berhenti total begitu pengunjung menyentuh kontrol
@@ -119,6 +153,9 @@ I18N.add({
     document.addEventListener('visibilitychange', run);
     document.addEventListener('langchange', () => select(cur, { animate: false }));
   };
+
+  // muat semua gambar di awal supaya tidak muncul tiba-tiba saat kartu berganti
+  (window.requestIdleCallback || setTimeout)(() => CERTS.forEach((c) => { if (c.image) new Image().src = c.image; }));
 
   buildProg();
   setAuto(auto);
