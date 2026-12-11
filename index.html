@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="css/hero.css">
   <link rel="stylesheet" href="css/projects.css">
   <link rel="stylesheet" href="css/certs.css">
+  <link rel="stylesheet" href="css/gallery.css">
 </head>
 <body class="bg-paper font-sans text-ink antialiased">
 
@@ -165,6 +166,44 @@
       </div>
     </section>
 
+
+    <section id="moments" class="px-4 py-24 md:px-8 md:py-32">
+      <div class="gl-wrap">
+        <header class="rv gl-head">
+          <div class="gl-ttl">
+            <h2 class="font-pixel text-5xl font-bold tracking-tight md:text-6xl" data-i18n="gal.title">Gallery.</h2>
+            <span class="gl-sub">VISUAL LOG // ARCHIVE</span>
+          </div>
+          <div id="glFilter" class="gl-filter" role="group"></div>
+        </header>
+        <div id="glBoard" class="gl-board"></div>
+      </div>
+
+      <dialog id="glModal" class="gl-m" aria-labelledby="glMT">
+        <div class="gl-ov"></div>
+        <div class="gl-box">
+          <span class="gl-mback" aria-hidden="true"></span>
+          <div class="gl-card"><div class="gl-in">
+            <header class="gl-mh">
+              <span id="glMC" class="gl-mc"></span><span id="glML" class="gl-ml"></span><span id="glMN" class="gl-mn"></span>
+              <button type="button" id="glX" class="gl-bt gl-x"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span></button>
+            </header>
+            <div class="gl-ms">
+              <button type="button" id="glP" class="gl-bt gl-ar gl-ar--p"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span></button>
+              <div id="glPh" class="gl-ph"></div>
+              <div id="glDots" class="gl-dots"></div>
+              <button type="button" id="glN" class="gl-bt gl-ar gl-ar--n"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span></button>
+            </div>
+            <footer class="gl-mf">
+              <div class="gl-mt"><h3 id="glMT"></h3><span id="glMS" class="gl-msub"></span></div>
+              <ul id="glMG" class="gl-mtags"></ul>
+              <p id="glMD" class="gl-md"></p>
+            </footer>
+          </div></div>
+        </div>
+      </dialog>
+    </section>
+
   </main>
 
   <script src="js/data.js"></script>
@@ -173,6 +212,7 @@
   <script src="js/about.js"></script>
   <script src="js/projects.js"></script>
   <script src="js/certs.js"></script>
+  <script src="js/gallery.js"></script>
   <script src="js/talk-data.js"></script><script src="js/talk.js"></script>
   <script src="js/core.js"></script>
   <script src="js/about-fx.js"></script>
