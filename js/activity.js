@@ -1,0 +1,208 @@
+// Section Aktivitas: kontribusi GitHub (live) + kartu Spotify "On Repeat"
+// GitHub: dibaca dari SITE.github di data.js. Spotify: isi manual lewat ON_REPEAT di data.js
+I18N.add({
+  en: {
+    'act.title': 'Activity.', 'act.sub': 'CONTRIBUTIONS & PLAYLIST', 'act.sync': 'LIVE SYNC', 'act.off': 'OFFLINE',
+    'act.contrib': 'Contributions', 'act.streak': 'Active streak', 'act.repos': 'Repositories', 'act.days': 'DAYS',
+    'act.less': 'Less', 'act.more': 'More', 'act.gh': 'Open GitHub', 'act.sp': 'Open Spotify', 'act.repeat': 'ON REPEAT', 'act.heat': 'Contribution calendar'
+  },
+  id: {
+    'act.title': 'Aktivitas.', 'act.sub': 'KONTRIBUSI & PLAYLIST', 'act.sync': 'LIVE SYNC', 'act.off': 'OFFLINE',
+    'act.contrib': 'Kontribusi', 'act.streak': 'Streak aktif', 'act.repos': 'Repositori', 'act.days': 'HARI',
+    'act.less': 'Less', 'act.more': 'More', 'act.gh': 'Buka GitHub', 'act.sp': 'Buka Spotify', 'act.repeat': 'ON REPEAT', 'act.heat': 'Kalender kontribusi'
+  }
+});
+
+(() => {
+  const root = document.getElementById('activity');
+  if (!root) return;
+  const $ = (id) => document.getElementById(id);
+  const S = typeof SITE !== 'undefined' ? SITE : {};
+  const user = S.github || '';
+  const lang = () => (document.documentElement.lang === 'id' ? 'id' : 'en');
+  const t = (k) => I18N.dict[lang()][k] || k;
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const pad = (v) => String(v).padStart(2, '0');
+  const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fmt = (n) => Number(n).toLocaleString(lang() === 'id' ? 'id-ID' : 'en-US');
+  const MONTHS = { id: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'], en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] };
+  const DAYS = { id: ['Sen', 'Rab', 'Jum'], en: ['Mon', 'Wed', 'Fri'] };
+  const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>';
+
+  const el = {
+    grid: $('acGrid'), handle: $('acHandle'), hm: $('acHm'), nums: [$('acN1'), $('acN2'), $('acN3')], langs: $('acLangs'),
+    sync: $('acSync'), syncT: $('acSyncT'), gh: $('acGh'), sw: $('acSw'), pl: $('acPl'), tracks: $('acTracks'), sp: $('acSp')
+  };
+  const ghUrl = (S.links && S.links.github) || `https://github.com/${user}`;
+  el.gh.href = ghUrl;
+  el.handle.textContent = `@${user}`;
+
+  /* ---------- data GitHub ---------- */
+  const KEY = `ac:v1:${user}`, TTL = 30 * 60 * 1000;
+  const get = async (url) => {
+    const c = new AbortController(), id = setTimeout(() => c.abort(), 9000);
+    try { const r = await fetch(url, { signal: c.signal, headers: { Accept: 'application/json' } }); if (!r.ok) throw new Error(r.status); return await r.json(); }
+    finally { clearTimeout(id); }
+  };
+  const topLangs = (repos) => {
+    const m = {};
+    repos.filter((r) => !r.fork && r.language).forEach((r) => { m[r.language] = (m[r.language] || 0) + 1; });
+    return Object.entries(m).sort((a, b) => b[1] - a[1]);
+  };
+  const load = async () => {
+    let cache = null;
+    try { cache = JSON.parse(localStorage.getItem(KEY)); } catch (e) { /* abaikan */ }
+    if (cache && Date.now() - cache.t < TTL) return { ...cache, live: true };
+    const [c, p, r] = await Promise.allSettled([
+      get(`https://github-contributions-api.jogruber.de/v4/${user}?y=last`),
+      get(`https://api.github.com/users/${user}`),
+      get(`https://api.github.com/users/${user}/repos?per_page=100&sort=pushed`)
+    ]);
+    const out = {
+      t: Date.now(),
+      days: c.status === 'fulfilled' && c.value && c.value.contributions ? c.value.contributions.map((d) => [d.date, d.count, d.level]) : null,
+      repoCount: p.status === 'fulfilled' && p.value ? p.value.public_repos : (r.status === 'fulfilled' && Array.isArray(r.value) ? r.value.length : null),
+      langs: r.status === 'fulfilled' && Array.isArray(r.value) ? topLangs(r.value) : null
+    };
+    if (out.days === null && out.repoCount === null && out.langs === null) return cache ? { ...cache, live: false } : null;
+    if (cache) for (const k of ['days', 'repoCount', 'langs']) if (out[k] === null) out[k] = cache[k];
+    try { localStorage.setItem(KEY, JSON.stringify(out)); } catch (e) { /* abaikan */ }
+    return { ...out, live: true };
+  };
+
+  /* ---------- kalender ---------- */
+  const ymd = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+  let map = new Map(), cols = 0, state = null;
+  const today = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
+
+  const buildHm = () => {
+    const W = el.hm.clientWidth || 600;
+    const n = Math.max(12, Math.min(40, Math.floor((W - 36) / 17)));
+    cols = n;
+    el.hm.style.setProperty('--cols', n);
+    const tdy = today();
+    const first = addDays(tdy, -((tdy.getDay() + 6) % 7) - (n - 1) * 7);
+    const mo = MONTHS[lang()];
+    let h = '', prev = -1;
+    for (let c = 0; c < n; c++) {
+      const mi = addDays(first, c * 7).getMonth();
+      if (mi !== prev) {
+        if (mi % 2 === 0) h += `<span class="ac-mo" style="grid-column:${c + 2} / span ${Math.min(3, n - c)}">${mo[mi]}</span>`;
+        prev = mi;
+      }
+    }
+    [0, 2, 4].forEach((r, k) => { h += `<span class="ac-dy" style="grid-row:${r + 2}">${DAYS[lang()][k]}</span>`; });
+    for (let c = 0; c < n; c++) for (let r = 0; r < 7; r++) {
+      const d = addDays(first, c * 7 + r), key = ymd(d), v = map.get(key);
+      h += `<i class="ac-c l${v ? v[2] : 0}${d > tdy ? ' is-fut' : ''}" data-d="${key}" style="--c:${c};--r:${r}"${v && v[1] ? ` title="${v[1]} ${esc(t('act.contrib').toLowerCase())} · ${key}"` : ''}></i>`;
+    }
+    el.hm.innerHTML = h;
+  };
+
+  const paintLevels = () => {
+    el.hm.querySelectorAll('.ac-c').forEach((c) => {
+      const v = map.get(c.dataset.d);
+      c.className = `ac-c l${v ? v[2] : 0}${c.classList.contains('is-fut') ? ' is-fut' : ''}`;
+      if (v && v[1]) c.title = `${v[1]} ${t('act.contrib').toLowerCase()} · ${c.dataset.d}`;
+    });
+  };
+
+  /* ---------- angka, bahasa, label ---------- */
+  const figures = () => {
+    if (!state) return [null, null, null];
+    const year = String(new Date().getFullYear());
+    let total = 0;
+    map.forEach((v, k) => { if (k.startsWith(year)) total += v[1]; });
+    let d = today(), streak = 0;
+    if (!(map.get(ymd(d)) || [0, 0])[1]) d = addDays(d, -1);
+    while ((map.get(ymd(d)) || [0, 0])[1] > 0) { streak++; d = addDays(d, -1); }
+    return [state.days ? total : null, state.days ? streak : null, state.repoCount];
+  };
+
+  const paintText = () => {
+    const year = new Date().getFullYear();
+    const labels = [`${t('act.contrib')} (${year})`, t('act.streak'), t('act.repos')];
+    el.nums.forEach((n, i) => { n.closest('.ac-sti').querySelector('.ac-l').textContent = labels[i]; });
+    $('acUnit').textContent = ' ' + t('act.days');
+    const off = state === false || (!!state && !state.live);
+    el.syncT.textContent = off ? t('act.off') : t('act.sync');
+    el.sync.classList.toggle('is-off', off);
+    el.hm.setAttribute('aria-label', t('act.heat'));
+    $('acLess').textContent = t('act.less');
+    $('acMore').textContent = t('act.more');
+  };
+
+  const paintLangs = () => {
+    const ls = state && state.langs ? state.langs : [];
+    const tot = ls.reduce((a, b) => a + b[1], 0);
+    if (!tot) { el.langs.hidden = true; return; }
+    const top = ls.slice(0, 3).map(([n, c]) => [n, Math.round((c / tot) * 100)]);
+    const rest = ls.slice(3).reduce((a, b) => a + b[1], 0);
+    if (rest) top.push(['Other', Math.max(0, 100 - top.reduce((a, b) => a + b[1], 0))]);
+    el.langs.hidden = false;
+    el.langs.innerHTML = top.map(([n, p], i) => `<li class="ac-lang" style="--k:${i}">${esc(n)} ${p}%</li>`).join('');
+  };
+
+  const countUp = (node, to) => {
+    if (to === null || to === undefined) { node.textContent = '—'; return; }
+    if (calm()) { node.textContent = fmt(to); return; }
+    const t0 = performance.now(), ms = 1400;
+    const tick = (now) => {
+      const k = Math.min(1, (now - t0) / ms);
+      node.textContent = fmt(Math.round(to * (1 - Math.pow(1 - k, 3))));
+      if (k < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+
+  /* ---------- Spotify ---------- */
+  const OR = typeof ON_REPEAT !== 'undefined' ? ON_REPEAT : null;
+  const paintSpotify = () => {
+    if (!OR || !(OR.tracks || []).length) { el.sw.hidden = true; el.grid.classList.add('ac-solo'); return; }
+    el.pl.textContent = OR.title || '';
+    el.sp.href = OR.url || (typeof PLAYLISTS !== 'undefined' && PLAYLISTS[0] ? `https://open.spotify.com/playlist/${PLAYLISTS[0].id}` : 'https://open.spotify.com');
+    el.tracks.innerHTML = OR.tracks.slice(0, 5).map((r, i) => {
+      const tag = r.url ? 'a' : 'div', at = r.url ? ` href="${esc(r.url)}" target="_blank" rel="noopener"` : '';
+      return `<li class="ac-r${i === 0 ? ' is-on' : ''}" style="--k:${i}"><${tag} class="ac-ri"${at}>` +
+        `<span class="ac-ix">${i === 0 ? '<span class="ac-eq" aria-hidden="true"><i></i><i></i><i></i></span>' : pad(i + 1)}</span>` +
+        `<span class="ac-cv">${r.cover ? `<img src="${esc(r.cover)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ''}</span>` +
+        `<span class="ac-rt"><b>${esc(r.title)}</b><small>${esc(r.artist || '')}</small></span><span class="ac-tm">${esc(r.time || '')}</span></${tag}></li>`;
+    }).join('');
+  };
+
+  /* ---------- jalan ---------- */
+  let seen = false, ready = false, started = false;
+  const go = () => {
+    if (!seen) return;
+    root.classList.add('is-in');
+    if (!started) setTimeout(() => { el.hm.dataset.a = '0'; }, 3000);
+    if (ready && !started) { started = true; figures().forEach((v, i) => countUp(el.nums[i], v)); }
+  };
+
+  const rebuild = () => { buildHm(); if (state) paintLevels(); };
+  el.hm.dataset.a = '1';
+  buildHm();
+  paintSpotify();
+  paintText();
+  if ('ResizeObserver' in window) {
+    let w = el.hm.clientWidth;
+    new ResizeObserver(() => { const nw = el.hm.clientWidth; if (Math.abs(nw - w) > 8) { w = nw; const old = cols; const n = Math.max(12, Math.min(40, Math.floor((nw - 36) / 17))); if (n !== old) rebuild(); } }).observe(el.hm);
+  }
+  document.addEventListener('langchange', () => { paintText(); rebuild(); paintSpotify(); if (ready) { figures().forEach((v, i) => { el.nums[i].textContent = v === null ? '—' : fmt(v); }); } });
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { seen = true; io.disconnect(); go(); } }, { threshold: 0.15 });
+    io.observe(el.grid);
+  } else { seen = true; go(); }
+
+  load().then((d) => {
+    state = d || false;
+    if (d && d.days) map = new Map(d.days.map((x) => [x[0], x]));
+    ready = true;
+    paintLevels(); paintText(); paintLangs();
+    el.hm.setAttribute('aria-busy', 'false');
+    if (started) figures().forEach((v, i) => { el.nums[i].textContent = v === null ? '—' : fmt(v); });
+    go();
+  }).catch(() => { state = false; ready = true; paintText(); go(); });
+})();

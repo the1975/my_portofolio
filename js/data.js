@@ -128,3 +128,16 @@ const PLAYLISTS = [
   { name: 'Chill', id: '1W5EDOA0xOYKroTcsfP8ia' },
   { name: 'Focus', id: '0QvcKY0WILLAqIZDy1wCTw' }
 ];
+
+// Kartu Spotify di section Aktivitas. Spotify tidak membuka daftar lagu tanpa login, jadi diisi manual.
+// url playlist boleh dikosongkan (otomatis memakai PLAYLISTS[0]). cover = foto sampul: img/spotify/01.jpg dst.
+const ON_REPEAT = {
+  title: 'Coding & Late Night Mix',
+  url: '',
+  tracks: [
+    { title: 'Color Your Night', artist: 'Lotus Juice, Azumi Takahashi', time: '3:47', cover: 'img/spotify/01.jpg' },
+    { title: 'Sparkle', artist: 'RADWIMPS', time: '6:48', cover: 'img/spotify/02.jpg' },
+    { title: 'Full Moon Full Life', artist: 'Azumi Takahashi, Lotus Juice', time: '4:42', cover: 'img/spotify/03.jpg' },
+    { title: "It's Going Down Now", artist: 'Azumi Takahashi, Lotus Juice', time: '3:06', cover: 'img/spotify/04.jpg' }
+  ]
+};

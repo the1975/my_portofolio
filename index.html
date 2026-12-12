@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="css/projects.css">
   <link rel="stylesheet" href="css/certs.css">
   <link rel="stylesheet" href="css/gallery.css">
+  <link rel="stylesheet" href="css/activity.css">
 </head>
 <body class="bg-paper font-sans text-ink antialiased">
 
@@ -204,6 +205,50 @@
       </dialog>
     </section>
 
+
+    <section id="activity" class="px-4 py-24 md:px-8 md:py-32">
+      <div class="mx-auto max-w-6xl">
+        <header class="rv ac-head">
+          <div class="ac-ttl">
+            <h2 class="font-pixel text-5xl font-bold tracking-tight md:text-6xl" data-i18n="act.title">Activity.</h2>
+            <span class="ac-sub" data-i18n="act.sub">CONTRIBUTIONS &amp; PLAYLIST</span>
+          </div>
+          <span id="acSync" class="ac-sync"><span class="ac-sy"><span id="acSyncT">LIVE SYNC</span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10z"/></svg></span></span>
+        </header>
+
+        <div id="acGrid" class="ac-grid">
+          <article class="rv ac-gw" style="--d:100ms">
+            <span class="ac-back" aria-hidden="true"></span>
+            <div class="ac-gs"><div class="ac-gc"><div class="ac-gi">
+              <div class="ac-h"><span class="ac-tag">01 / GITHUB</span><span id="acHandle" class="ac-meta"></span></div>
+              <div class="ac-stats">
+                <div class="ac-st" style="--k:0"><div class="ac-sti"><span class="ac-nv"><b id="acN1">—</b></span><span class="ac-l"></span></div></div>
+                <div class="ac-st" style="--k:1"><div class="ac-sti"><span class="ac-nv"><b id="acN2">—</b><b id="acUnit" class="ac-un"></b></span><span class="ac-l"></span></div></div>
+                <div class="ac-st" style="--k:2"><div class="ac-sti"><span class="ac-nv"><b id="acN3">—</b></span><span class="ac-l"></span></div></div>
+              </div>
+              <div id="acHm" class="ac-hm" role="img" aria-busy="true"></div>
+              <div class="ac-lgd"><span id="acLess"></span><span class="sq"><i class="l0"></i><i class="l1"></i><i class="l3"></i><i class="l4"></i></span><span id="acMore"></span></div>
+              <div class="ac-foot">
+                <ul id="acLangs" class="ac-langs" hidden></ul>
+                <span class="ac-bw"><a id="acGh" class="ac-open" target="_blank" rel="noopener"><span data-i18n="act.gh">Open GitHub</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></span>
+              </div>
+            </div></div></div>
+          </article>
+
+          <article id="acSw" class="rv ac-sw" style="--d:200ms">
+            <div class="ac-ss"><div class="ac-sc">
+              <div class="ac-sh"><span class="ac-tag">02 / SPOTIFY</span><span class="ac-meta" data-i18n="act.repeat">ON REPEAT</span>
+                <svg class="ac-logo" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#F4F3EE"/><path d="M5.6 9.1c4.2-1.3 8.9-.9 12.8 1.3M6.3 12.5c3.5-1 7.3-.7 10.4 1.1M7 15.7c2.8-.8 5.7-.5 8.2.9" fill="none" stroke="#1C1C1C" stroke-width="1.8" stroke-linecap="round"/></svg>
+              </div>
+              <h3 id="acPl" class="ac-pl"></h3>
+              <ol id="acTracks" class="ac-tr"></ol>
+              <div class="ac-act"><span class="ac-bw"><a id="acSp" class="ac-open" target="_blank" rel="noopener"><span data-i18n="act.sp">Open Spotify</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></span></div>
+            </div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <script src="js/data.js"></script>
@@ -213,6 +258,7 @@
   <script src="js/projects.js"></script>
   <script src="js/certs.js"></script>
   <script src="js/gallery.js"></script>
+  <script src="js/activity.js"></script>
   <script src="js/talk-data.js"></script><script src="js/talk.js"></script>
   <script src="js/core.js"></script>
   <script src="js/about-fx.js"></script>
