@@ -1,5 +1,5 @@
-// Section Aktivitas: kontribusi GitHub (live) + kartu Spotify "On Repeat"
-// GitHub: dibaca dari SITE.github di data.js. Spotify: isi manual lewat ON_REPEAT di data.js
+// Section Aktivitas: kontribusi GitHub + kartu Spotify "On Repeat"
+// Data utama: data/activity.json (diisi otomatis GitHub Action). Cadangan GitHub: langsung dari internet.
 I18N.add({
   en: {
     'act.title': 'Activity.', 'act.sub': 'CONTRIBUTIONS & PLAYLIST', 'act.sync': 'LIVE SYNC', 'act.off': 'OFFLINE',
@@ -37,11 +37,11 @@ I18N.add({
   el.gh.href = ghUrl;
   el.handle.textContent = `@${user}`;
 
-  /* ---------- data GitHub ---------- */
-  const KEY = `ac:v1:${user}`, TTL = 30 * 60 * 1000;
-  const get = async (url) => {
+  /* ---------- data: file hasil GitHub Action dulu, cadangannya langsung dari internet ---------- */
+  const KEY = `ac:v2:${user}`, TTL = 30 * 60 * 1000;
+  const get = async (url, opt = {}) => {
     const c = new AbortController(), id = setTimeout(() => c.abort(), 9000);
-    try { const r = await fetch(url, { signal: c.signal, headers: { Accept: 'application/json' } }); if (!r.ok) throw new Error(r.status); return await r.json(); }
+    try { const r = await fetch(url, { signal: c.signal, headers: { Accept: 'application/json' }, ...opt }); if (!r.ok) throw new Error(r.status); return await r.json(); }
     finally { clearTimeout(id); }
   };
   const topLangs = (repos) => {
@@ -49,10 +49,13 @@ I18N.add({
     repos.filter((r) => !r.fork && r.language).forEach((r) => { m[r.language] = (m[r.language] || 0) + 1; });
     return Object.entries(m).sort((a, b) => b[1] - a[1]);
   };
-  const load = async () => {
+  const fromFile = async () => {
+    try { const j = await get('data/activity.json', { cache: 'no-cache' }); return j && typeof j === 'object' ? j : null; } catch (e) { return null; }
+  };
+  const liveGithub = async () => {
     let cache = null;
     try { cache = JSON.parse(localStorage.getItem(KEY)); } catch (e) { /* abaikan */ }
-    if (cache && Date.now() - cache.t < TTL) return { ...cache, live: true };
+    if (cache && cache.days && Date.now() - cache.t < TTL) return cache;
     const [c, p, r] = await Promise.allSettled([
       get(`https://github-contributions-api.jogruber.de/v4/${user}?y=last`),
       get(`https://api.github.com/users/${user}`),
@@ -64,10 +67,19 @@ I18N.add({
       repoCount: p.status === 'fulfilled' && p.value ? p.value.public_repos : (r.status === 'fulfilled' && Array.isArray(r.value) ? r.value.length : null),
       langs: r.status === 'fulfilled' && Array.isArray(r.value) ? topLangs(r.value) : null
     };
-    if (out.days === null && out.repoCount === null && out.langs === null) return cache ? { ...cache, live: false } : null;
-    if (cache) for (const k of ['days', 'repoCount', 'langs']) if (out[k] === null) out[k] = cache[k];
-    try { localStorage.setItem(KEY, JSON.stringify(out)); } catch (e) { /* abaikan */ }
-    return { ...out, live: true };
+    if (out.days) { try { localStorage.setItem(KEY, JSON.stringify(out)); } catch (e) { /* abaikan */ } } // simpan hanya kalau lengkap
+    return out;
+  };
+  const load = async () => {
+    const file = await fromFile();
+    const gh = { ...((file && file.github) || {}) };
+    if (!gh.days || !gh.days.length) {
+      const live = await liveGithub();
+      ['days', 'repoCount', 'langs'].forEach((k) => { if ((gh[k] === undefined || gh[k] === null) && live[k] != null) gh[k] = live[k]; });
+    }
+    const sp = file && file.spotify && (file.spotify.tracks || []).length ? file.spotify : null;
+    if (!(gh.days || gh.repoCount != null || gh.langs) && !sp) return null;
+    return { days: gh.days || null, repoCount: gh.repoCount != null ? gh.repoCount : null, langs: gh.langs || null, spotify: sp, live: true };
   };
 
   /* ---------- kalender ---------- */
@@ -157,16 +169,27 @@ I18N.add({
   };
 
   /* ---------- Spotify ---------- */
-  const OR = typeof ON_REPEAT !== 'undefined' ? ON_REPEAT : null;
+  // isi lagu: dari data/activity.json (otomatis lewat GitHub Action); cadangan: ON_REPEAT.tracks di data.js
+  const MANUAL = typeof ON_REPEAT !== 'undefined' ? ON_REPEAT : {};
+  const plUrl = () => {
+    const list = typeof PLAYLISTS !== 'undefined' ? PLAYLISTS : [];
+    const p = list.find((x) => x.name === MANUAL.playlist) || list[0];
+    return p ? `https://open.spotify.com/playlist/${p.id}` : 'https://open.spotify.com';
+  };
   const paintSpotify = () => {
-    if (!OR || !(OR.tracks || []).length) { el.sw.hidden = true; el.grid.classList.add('ac-solo'); return; }
-    el.pl.textContent = OR.title || '';
-    el.sp.href = OR.url || (typeof PLAYLISTS !== 'undefined' && PLAYLISTS[0] ? `https://open.spotify.com/playlist/${PLAYLISTS[0].id}` : 'https://open.spotify.com');
-    el.tracks.innerHTML = OR.tracks.slice(0, 5).map((r, i) => {
+    const auto = state && state.spotify;
+    const tracks = auto ? auto.tracks : (MANUAL.tracks || []);
+    const has = tracks.length > 0;
+    el.sw.hidden = !has;
+    el.grid.classList.toggle('ac-solo', !has);
+    if (!has) return;
+    el.pl.textContent = MANUAL.title || (auto && auto.title) || '';
+    el.sp.href = MANUAL.url || (auto && auto.url) || plUrl();
+    el.tracks.innerHTML = tracks.slice(0, 5).map((r, i) => {
       const tag = r.url ? 'a' : 'div', at = r.url ? ` href="${esc(r.url)}" target="_blank" rel="noopener"` : '';
       return `<li class="ac-r${i === 0 ? ' is-on' : ''}" style="--k:${i}"><${tag} class="ac-ri"${at}>` +
         `<span class="ac-ix">${i === 0 ? '<span class="ac-eq" aria-hidden="true"><i></i><i></i><i></i></span>' : pad(i + 1)}</span>` +
-        `<span class="ac-cv">${r.cover ? `<img src="${esc(r.cover)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ''}</span>` +
+        `<span class="ac-cv">${r.cover ? `<img src="${esc(r.cover)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</span>` +
         `<span class="ac-rt"><b>${esc(r.title)}</b><small>${esc(r.artist || '')}</small></span><span class="ac-tm">${esc(r.time || '')}</span></${tag}></li>`;
     }).join('');
   };
@@ -200,7 +223,7 @@ I18N.add({
     state = d || false;
     if (d && d.days) map = new Map(d.days.map((x) => [x[0], x]));
     ready = true;
-    paintLevels(); paintText(); paintLangs();
+    paintLevels(); paintText(); paintLangs(); paintSpotify();
     el.hm.setAttribute('aria-busy', 'false');
     if (started) figures().forEach((v, i) => { el.nums[i].textContent = v === null ? '—' : fmt(v); });
     go();
