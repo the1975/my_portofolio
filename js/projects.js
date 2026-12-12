@@ -91,15 +91,24 @@ I18N.add({
     }
   };
 
+  const EASE = 'cubic-bezier(.22, .61, .36, 1)';
+  const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let token = 0;
+
+  const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let swapTok = 0;
+
   const select = (i, o = {}) => {
+    if (o.animate !== false && i === cur && card.children.length) return;
+    const id = ++swapTok;
     cur = Math.max(0, Math.min(i, shown.length - 1));
+    // daftar kiri langsung bereaksi (warna berpindah halus lewat CSS)
     [...list.children].forEach((el, k) => {
       const on = k === cur;
       el.classList.toggle('is-active', on);
       el.setAttribute('aria-selected', String(on));
       el.tabIndex = on ? 0 : -1;
     });
-    renderPanel(o.animate !== false);
     count.innerHTML = `${pad(cur + 1)} <em>/ ${pad(shown.length)}</em>`;
     prev.disabled = cur === 0;
     next.disabled = cur === shown.length - 1;
@@ -107,6 +116,18 @@ I18N.add({
     next.setAttribute('aria-label', t('proj.next'));
     if (o.scroll !== false) bring(cur);
     if (o.focus) list.children[cur].focus({ preventScroll: true });
+
+    // panel kanan: memudar sebentar, lalu isi baru naik pelan (animasinya diatur di CSS)
+    if (o.animate === false || still() || !card.children.length) { renderPanel(false); return; }
+    card.classList.remove('is-swap');
+    card.classList.add('is-out');
+    setTimeout(() => {
+      if (id !== swapTok) return;
+      renderPanel(false);
+      card.classList.remove('is-out');
+      void card.offsetWidth;
+      card.classList.add('is-swap');
+    }, 140);
   };
 
   const renderAll = (animate) => { renderFilter(); renderList(); select(cur, { animate, scroll: false }); edges(); };
@@ -116,11 +137,12 @@ I18N.add({
     if (!b || b.dataset.c === cat) return;
     cat = b.dataset.c;
     shown = cat === 'all' ? PROJECTS : PROJECTS.filter((p) => p.category === cat);
-    cur = 0;
+    cur = -1;
     renderFilter(); renderList();
     list.scrollTo(0, 0);
     select(0, { scroll: false });
     edges();
+    list.classList.remove('is-fresh'); void list.offsetWidth; list.classList.add('is-fresh');
   });
   list.addEventListener('click', (e) => {
     const b = e.target.closest('.pj');
