@@ -32,10 +32,7 @@ def http(url, headers=None, body=None, form=None):
 def read_config(src):
     user = re.search(r"github:\s*'([^']+)'", src).group(1)
     playlists = re.findall(r"name:\s*'([^']+)',\s*id:\s*'([^']+)'", src)
-    m = re.search(r"const ON_REPEAT\s*=\s*\{[\s\S]{0,300}?playlist:\s*'([^']*)'", src)
-    want = m.group(1) if m else ''
-    pid = dict(playlists).get(want) or (playlists[0][1] if playlists else None)
-    return user, pid
+    return user, playlists
 
 
 # ---------- GitHub ----------
@@ -210,31 +207,38 @@ def spotify(pid):
 
 
 def main():
-    user, pid = read_config(open('js/data.js', encoding='utf-8').read())
+    user, playlists = read_config(open('js/data.js', encoding='utf-8').read())
     old = {}
     if os.path.exists(OUT):
         try:
             old = json.load(open(OUT, encoding='utf-8'))
         except Exception:
             old = {}
+    prev = {p.get('name'): p for p in ((old.get('spotify') or {}).get('playlists') or [])}
     new = {'updated': date.today().isoformat(), 'github': dict(old.get('github') or {}), 'spotify': old.get('spotify')}
     got = github(user, os.environ.get('GH_TOKEN', ''))
     new['github'].update({k: v for k, v in got.items() if v is not None})
-    if pid:
+    lists = []
+    for name, pid in playlists:  # semua playlist di PLAYLISTS (data.js), urutan sama
         try:
             sp = spotify(pid)
             if sp['tracks']:
-                new['spotify'] = sp
-            else:
-                print('! playlist kosong / tidak terbaca')
+                sp['name'] = name
+                lists.append(sp)
+                continue
+            print('! playlist kosong / tidak terbaca:', name)
         except Exception as e:
-            print('! Spotify gagal:', e)
+            print('! Spotify gagal:', name, e)
+        if name in prev:  # gagal -> pakai data lama playlist ini
+            lists.append(prev[name])
+    if lists:
+        new['spotify'] = {'playlists': lists}
     if not new['github'] and not new['spotify']:
         print('Tidak ada data sama sekali.')
         sys.exit(1)
     os.makedirs('data', exist_ok=True)
     json.dump(new, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-    print('OK:', {k: (len(v) if hasattr(v, '__len__') else v) for k, v in new['github'].items()}, '| lagu:', len((new['spotify'] or {}).get('tracks', [])))
+    print('OK:', {k: (len(v) if hasattr(v, '__len__') else v) for k, v in new['github'].items()}, '| playlist:', {p['name']: len(p['tracks']) for p in lists})
 
 
 if __name__ == '__main__':

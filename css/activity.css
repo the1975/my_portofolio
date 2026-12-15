@@ -128,3 +128,14 @@ a.ac-ri:focus-visible { outline: 2px solid #4A6B5D; outline-offset: -2px; }
 .ac-un { font-size: 13px; letter-spacing: .02em; }
 @media (min-width: 480px) { .ac-un { font-size: inherit; letter-spacing: inherit; } }
 @media (max-width: 479px) { .ac-sti { padding-right: 18px; } }
+
+/* tab pilihan playlist di kartu Spotify */
+.ac-pts { display: flex; flex-wrap: wrap; gap: 0 6px; margin-top: 12px; }
+.ac-pts[hidden] { display: none; }
+.ac-pt { height: 44px; padding: 4px 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ac-pt > span { display: flex; align-items: center; height: 32px; padding: 0 16px; color: rgba(244, 243, 238, .75); background: rgba(244, 243, 238, .1); font: 600 13px/1 'JetBrains Mono', monospace; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%); transition: background-color .4s ease, color .4s ease; }
+.ac-pt.is-on > span { color: #F4F3EE; background: #4A6B5D; }
+.ac-pt:focus-visible { outline: 2px solid #8DAA98; outline-offset: 2px; }
+.ac-pt:active > span { background: #3A5A4A; }
+@media (hover: hover) { .ac-pt:not(.is-on):hover > span { background: rgba(244, 243, 238, .2); color: #F4F3EE; } }
+.ac-pts + .ac-pl { margin-top: 8px; }

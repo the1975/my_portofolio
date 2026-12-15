@@ -1,4 +1,4 @@
-// Section Aktivitas: kontribusi GitHub + kartu Spotify "On Repeat"
+// Section Aktivitas: kontribusi GitHub + kartu Spotify "On Repeat" (3 playlist, pilih lewat tab)
 // Data utama: data/activity.json (diisi otomatis GitHub Action). Cadangan GitHub: langsung dari internet.
 I18N.add({
   en: {
@@ -31,7 +31,7 @@ I18N.add({
 
   const el = {
     grid: $('acGrid'), handle: $('acHandle'), hm: $('acHm'), nums: [$('acN1'), $('acN2'), $('acN3')], langs: $('acLangs'),
-    sync: $('acSync'), syncT: $('acSyncT'), gh: $('acGh'), sw: $('acSw'), pl: $('acPl'), tracks: $('acTracks'), sp: $('acSp')
+    sync: $('acSync'), syncT: $('acSyncT'), gh: $('acGh'), sw: $('acSw'), pl: $('acPl'), pt: $('acPt'), tracks: $('acTracks'), sp: $('acSp')
   };
   const ghUrl = (S.links && S.links.github) || `https://github.com/${user}`;
   el.gh.href = ghUrl;
@@ -70,16 +70,26 @@ I18N.add({
     if (out.days) { try { localStorage.setItem(KEY, JSON.stringify(out)); } catch (e) { /* abaikan */ } } // simpan hanya kalau lengkap
     return out;
   };
+  // data/activity.json bisa berisi banyak playlist ({playlists:[...]}) atau format lama satu playlist ({tracks:[...]})
+  const lists = (sp) => {
+    if (!sp) return null;
+    const a = Array.isArray(sp.playlists) ? sp.playlists : ((sp.tracks || []).length ? [sp] : []);
+    const ok = a.filter((p) => p && (p.tracks || []).length);
+    return ok.length ? ok : null;
+  };
   const load = async () => {
     const file = await fromFile();
     const gh = { ...((file && file.github) || {}) };
+    let stale = false;
     if (!gh.days || !gh.days.length) {
       const live = await liveGithub();
       ['days', 'repoCount', 'langs'].forEach((k) => { if ((gh[k] === undefined || gh[k] === null) && live[k] != null) gh[k] = live[k]; });
+    } else {
+      stale = gh.days[gh.days.length - 1][0] < ymd(today()); // data file lebih lama dari hari ini -> segarkan di belakang layar
     }
-    const sp = file && file.spotify && (file.spotify.tracks || []).length ? file.spotify : null;
+    const sp = lists(file && file.spotify);
     if (!(gh.days || gh.repoCount != null || gh.langs) && !sp) return null;
-    return { days: gh.days || null, repoCount: gh.repoCount != null ? gh.repoCount : null, langs: gh.langs || null, spotify: sp, live: true };
+    return { days: gh.days || null, repoCount: gh.repoCount != null ? gh.repoCount : null, langs: gh.langs || null, spotify: sp, live: true, stale };
   };
 
   /* ---------- kalender ---------- */
@@ -126,7 +136,10 @@ I18N.add({
     const year = String(new Date().getFullYear());
     let total = 0;
     map.forEach((v, k) => { if (k.startsWith(year)) total += v[1]; });
+    let last = null;
+    map.forEach((v, k) => { if (!last || k > last) last = k; });
     let d = today(), streak = 0;
+    if (last && last < ymd(d)) d = new Date(last + 'T00:00:00'); // data berhenti di hari lain: hitung sampai hari itu
     if (!(map.get(ymd(d)) || [0, 0])[1]) d = addDays(d, -1);
     while ((map.get(ymd(d)) || [0, 0])[1] > 0) { streak++; d = addDays(d, -1); }
     return [state.days ? total : null, state.days ? streak : null, state.repoCount];
@@ -171,27 +184,81 @@ I18N.add({
   /* ---------- Spotify ---------- */
   // isi lagu: dari data/activity.json (otomatis lewat GitHub Action); cadangan: ON_REPEAT.tracks di data.js
   const MANUAL = typeof ON_REPEAT !== 'undefined' ? ON_REPEAT : {};
-  const plUrl = () => {
-    const list = typeof PLAYLISTS !== 'undefined' ? PLAYLISTS : [];
-    const p = list.find((x) => x.name === MANUAL.playlist) || list[0];
+  const PL = typeof PLAYLISTS !== 'undefined' ? PLAYLISTS : [];
+  let plIdx = -1, plTok = 0;
+  const plUrl = (name) => {
+    const p = PL.find((x) => x.name === name) || PL[0];
     return p ? `https://open.spotify.com/playlist/${p.id}` : 'https://open.spotify.com';
   };
+  const sources = () => {
+    if (state && state.spotify) return state.spotify;
+    return (MANUAL.tracks || []).length ? [{ name: MANUAL.playlist || '', title: MANUAL.title || '', url: MANUAL.url || '', tracks: MANUAL.tracks }] : [];
+  };
+  const rowsHtml = (tracks) => tracks.slice(0, 5).map((r, i) => {
+    const tag = r.url ? 'a' : 'div', at = r.url ? ` href="${esc(r.url)}" target="_blank" rel="noopener"` : '';
+    return `<li class="ac-r${i === 0 ? ' is-on' : ''}" style="--k:${i}"><${tag} class="ac-ri"${at}>` +
+      `<span class="ac-ix">${i === 0 ? '<span class="ac-eq" aria-hidden="true"><i></i><i></i><i></i></span>' : pad(i + 1)}</span>` +
+      `<span class="ac-cv">${r.cover ? `<img src="${esc(r.cover)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</span>` +
+      `<span class="ac-rt"><b>${esc(r.title)}</b><small>${esc(r.artist || '')}</small></span><span class="ac-tm">${esc(r.time || '')}</span></${tag}></li>`;
+  }).join('');
+  const fillPlaylist = (p, many) => {
+    el.pl.textContent = (!many && MANUAL.title) || p.title || p.name || '';
+    el.sp.href = (!many && MANUAL.url) || p.url || plUrl(p.name);
+    el.tracks.innerHTML = rowsHtml(p.tracks);
+  };
   const paintSpotify = () => {
-    const auto = state && state.spotify;
-    const tracks = auto ? auto.tracks : (MANUAL.tracks || []);
-    const has = tracks.length > 0;
+    const src = sources();
+    const has = src.length > 0;
     el.sw.hidden = !has;
     el.grid.classList.toggle('ac-solo', !has);
     if (!has) return;
-    el.pl.textContent = MANUAL.title || (auto && auto.title) || '';
-    el.sp.href = MANUAL.url || (auto && auto.url) || plUrl();
-    el.tracks.innerHTML = tracks.slice(0, 5).map((r, i) => {
-      const tag = r.url ? 'a' : 'div', at = r.url ? ` href="${esc(r.url)}" target="_blank" rel="noopener"` : '';
-      return `<li class="ac-r${i === 0 ? ' is-on' : ''}" style="--k:${i}"><${tag} class="ac-ri"${at}>` +
-        `<span class="ac-ix">${i === 0 ? '<span class="ac-eq" aria-hidden="true"><i></i><i></i><i></i></span>' : pad(i + 1)}</span>` +
-        `<span class="ac-cv">${r.cover ? `<img src="${esc(r.cover)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</span>` +
-        `<span class="ac-rt"><b>${esc(r.title)}</b><small>${esc(r.artist || '')}</small></span><span class="ac-tm">${esc(r.time || '')}</span></${tag}></li>`;
-    }).join('');
+    const many = src.length > 1;
+    if (plIdx < 0 || plIdx >= src.length) { const k = src.findIndex((p) => p.name === MANUAL.playlist); plIdx = k >= 0 ? k : 0; }
+    el.pt.hidden = !many;
+    el.pt.innerHTML = many ? src.map((p, i) => `<button type="button" role="tab" class="ac-pt${i === plIdx ? ' is-on' : ''}" data-i="${i}" aria-selected="${i === plIdx}"><span>${esc(p.name || p.title)}</span></button>`).join('') : '';
+    fillPlaylist(src[plIdx], many);
+  };
+  const pickPlaylist = (i) => {
+    const src = sources();
+    if (i === plIdx || !src[i]) return;
+    const id = ++plTok;
+    plIdx = i;
+    el.pt.querySelectorAll('.ac-pt').forEach((b, k) => { b.classList.toggle('is-on', k === i); b.setAttribute('aria-selected', String(k === i)); });
+    const swap = () => {
+      if (id !== plTok) return;
+      el.pl.getAnimations().forEach((a) => a.cancel()); // lepas efek memudar dari tahap keluar
+      fillPlaylist(src[i], src.length > 1);
+      if (!calm()) {
+        el.pl.animate([{ opacity: 0, translate: '0 8px' }, { opacity: 1, translate: '0 0' }], { duration: 520, easing: 'cubic-bezier(.22, .61, .36, 1)', fill: 'backwards' });
+        el.sp.closest('.ac-bw').animate([{ opacity: .6 }, { opacity: 1 }], { duration: 400, easing: 'ease-out' });
+      }
+    };
+    if (calm()) { swap(); return; }
+    [...el.tracks.children, el.pl].forEach((n) => n.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 150, easing: 'ease-in', fill: 'forwards' }));
+    setTimeout(swap, 150); // baris baru masuk bergantian lewat animasi CSS
+  };
+  el.pt.addEventListener('click', (e) => { const b = e.target.closest('.ac-pt'); if (b) pickPlaylist(+b.dataset.i); });
+  el.pt.addEventListener('keydown', (e) => {
+    const n = el.pt.querySelectorAll('.ac-pt').length, d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (!d || n < 2) return;
+    const i = (plIdx + d + n) % n;
+    pickPlaylist(i);
+    el.pt.querySelectorAll('.ac-pt')[i].focus();
+    e.preventDefault();
+  });
+
+  /* ---------- segarkan angka GitHub kalau data file sudah lama ---------- */
+  const refresh = async () => {
+    const live = await liveGithub();
+    if (!live || !live.days || !state) return;
+    const apply = () => {
+      state.days = live.days;
+      if (live.repoCount != null) state.repoCount = live.repoCount;
+      map = new Map(live.days.map((x) => [x[0], x]));
+      paintLevels();
+      figures().forEach((v, i) => { el.nums[i].textContent = v === null ? '—' : fmt(v); });
+    };
+    started ? setTimeout(apply, 1700) : apply(); // tunggu hitung-naik selesai supaya angka akhirnya benar
   };
 
   /* ---------- jalan ---------- */
@@ -227,5 +294,6 @@ I18N.add({
     el.hm.setAttribute('aria-busy', 'false');
     if (started) figures().forEach((v, i) => { el.nums[i].textContent = v === null ? '—' : fmt(v); });
     go();
+    if (d && d.stale) refresh();
   }).catch(() => { state = false; ready = true; paintText(); go(); });
 })();
