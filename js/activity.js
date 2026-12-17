@@ -182,29 +182,66 @@ I18N.add({
   };
 
   /* ---------- Spotify ---------- */
-  // isi lagu: dari data/activity.json (otomatis lewat GitHub Action); cadangan: ON_REPEAT.tracks di data.js
+  // 3 playlist dari PLAYLISTS (data.js) selalu muncul sebagai tab.
+  // Ada daftar lagu dari data/activity.json -> tampil sebagai daftar; ketuk lagu = putar di pemutar Spotify di dalam kartu.
+  // Belum ada datanya -> otomatis tampil pemutar playlist resmi Spotify (tetap bisa diputar dari situs).
   const MANUAL = typeof ON_REPEAT !== 'undefined' ? ON_REPEAT : {};
   const PL = typeof PLAYLISTS !== 'undefined' ? PLAYLISTS : [];
+  const box = document.getElementById('acPlayer');
+  const EASE = 'cubic-bezier(.22, .61, .36, 1)';
+  const EQ = '<span class="ac-eq" aria-hidden="true"><i></i><i></i><i></i></span>';
   let plIdx = -1, plTok = 0;
   const plUrl = (name) => {
     const p = PL.find((x) => x.name === name) || PL[0];
     return p ? `https://open.spotify.com/playlist/${p.id}` : 'https://open.spotify.com';
   };
+  const trackId = (u) => { const m = /\/track\/([A-Za-z0-9]+)/.exec(u || ''); return m ? m[1] : ''; };
+  const embedUrl = (kind, id) => `https://open.spotify.com/embed/${kind}/${id}?utm_source=generator&theme=0`;
   const sources = () => {
-    if (state && state.spotify) return state.spotify;
-    return (MANUAL.tracks || []).length ? [{ name: MANUAL.playlist || '', title: MANUAL.title || '', url: MANUAL.url || '', tracks: MANUAL.tracks }] : [];
+    const auto = (state && state.spotify) || [];
+    if (!PL.length) return auto.length ? auto : ((MANUAL.tracks || []).length ? [{ name: MANUAL.playlist || '', title: MANUAL.title || '', url: MANUAL.url || '', tracks: MANUAL.tracks }] : []);
+    const by = new Map(auto.map((p) => [p.name, p]));
+    if (auto.length === 1 && !auto[0].name) by.set(PL[0].name, auto[0]); // format lama: satu playlist tanpa nama
+    return PL.map((p) => { const a = by.get(p.name) || {}; return { ...a, name: p.name, id: p.id, tracks: a.tracks || [] }; });
   };
   const rowsHtml = (tracks) => tracks.slice(0, 5).map((r, i) => {
-    const tag = r.url ? 'a' : 'div', at = r.url ? ` href="${esc(r.url)}" target="_blank" rel="noopener"` : '';
+    const id = trackId(r.url);
+    const tag = id ? 'button' : (r.url ? 'a' : 'div');
+    const at = id ? ` type="button" data-i="${i}" data-id="${id}" aria-label="${esc(r.title)}"` : (r.url ? ` href="${esc(r.url)}" target="_blank" rel="noopener"` : '');
     return `<li class="ac-r${i === 0 ? ' is-on' : ''}" style="--k:${i}"><${tag} class="ac-ri"${at}>` +
-      `<span class="ac-ix">${i === 0 ? '<span class="ac-eq" aria-hidden="true"><i></i><i></i><i></i></span>' : pad(i + 1)}</span>` +
+      `<span class="ac-ix">${i === 0 ? EQ : pad(i + 1)}</span>` +
       `<span class="ac-cv">${r.cover ? `<img src="${esc(r.cover)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</span>` +
       `<span class="ac-rt"><b>${esc(r.title)}</b><small>${esc(r.artist || '')}</small></span><span class="ac-tm">${esc(r.time || '')}</span></${tag}></li>`;
   }).join('');
+
+  const closePlayer = () => { box.hidden = true; const f = box.querySelector('iframe'); if (f) f.remove(); };
+  const showEmbed = (kind, id, h) => {
+    if (!id) { closePlayer(); return; }
+    const url = embedUrl(kind, id);
+    let f = box.querySelector('iframe');
+    if (!f) {
+      f = document.createElement('iframe');
+      f.title = 'Spotify'; f.loading = 'lazy';
+      f.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
+      box.append(f);
+    }
+    f.style.height = h + 'px';
+    if (f.getAttribute('src') !== url) f.setAttribute('src', url);
+    const was = box.hidden;
+    box.hidden = false;
+    if (was && !calm()) box.animate([{ opacity: 0, translate: '0 10px' }, { opacity: 1, translate: '0 0' }], { duration: 600, easing: EASE });
+  };
+  const markRow = (i) => {
+    [...el.tracks.children].forEach((li, k) => { li.classList.toggle('is-on', k === i); const ix = li.querySelector('.ac-ix'); if (ix) ix.innerHTML = k === i ? EQ : pad(k + 1); });
+  };
+
   const fillPlaylist = (p, many) => {
     el.pl.textContent = (!many && MANUAL.title) || p.title || p.name || '';
     el.sp.href = (!many && MANUAL.url) || p.url || plUrl(p.name);
-    el.tracks.innerHTML = rowsHtml(p.tracks);
+    const has = p.tracks.length > 0;
+    el.tracks.hidden = !has;
+    el.tracks.innerHTML = has ? rowsHtml(p.tracks) : '';
+    if (has) closePlayer(); else showEmbed('playlist', p.id, 352); // belum ada daftar lagu -> pemutar playlist resmi
   };
   const paintSpotify = () => {
     const src = sources();
@@ -226,15 +263,15 @@ I18N.add({
     el.pt.querySelectorAll('.ac-pt').forEach((b, k) => { b.classList.toggle('is-on', k === i); b.setAttribute('aria-selected', String(k === i)); });
     const swap = () => {
       if (id !== plTok) return;
-      el.pl.getAnimations().forEach((a) => a.cancel()); // lepas efek memudar dari tahap keluar
+      [el.pl, box].forEach((n) => n.getAnimations().forEach((a) => a.cancel())); // lepas efek memudar dari tahap keluar
       fillPlaylist(src[i], src.length > 1);
       if (!calm()) {
-        el.pl.animate([{ opacity: 0, translate: '0 8px' }, { opacity: 1, translate: '0 0' }], { duration: 520, easing: 'cubic-bezier(.22, .61, .36, 1)', fill: 'backwards' });
+        el.pl.animate([{ opacity: 0, translate: '0 8px' }, { opacity: 1, translate: '0 0' }], { duration: 520, easing: EASE, fill: 'backwards' });
         el.sp.closest('.ac-bw').animate([{ opacity: .6 }, { opacity: 1 }], { duration: 400, easing: 'ease-out' });
       }
     };
     if (calm()) { swap(); return; }
-    [...el.tracks.children, el.pl].forEach((n) => n.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 150, easing: 'ease-in', fill: 'forwards' }));
+    [...el.tracks.children, el.pl, box].forEach((n) => n.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 150, easing: 'ease-in', fill: 'forwards' }));
     setTimeout(swap, 150); // baris baru masuk bergantian lewat animasi CSS
   };
   el.pt.addEventListener('click', (e) => { const b = e.target.closest('.ac-pt'); if (b) pickPlaylist(+b.dataset.i); });
@@ -245,6 +282,13 @@ I18N.add({
     pickPlaylist(i);
     el.pt.querySelectorAll('.ac-pt')[i].focus();
     e.preventDefault();
+  });
+  // ketuk lagu -> pemutar Spotify kecil muncul di bawah daftar (pengunjung menekan play sekali di pemutarnya)
+  el.tracks.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-id]');
+    if (!b) return;
+    markRow(+b.dataset.i);
+    showEmbed('track', b.dataset.id, 80);
   });
 
   /* ---------- segarkan angka GitHub kalau data file sudah lama ---------- */

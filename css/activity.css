@@ -139,3 +139,12 @@ a.ac-ri:focus-visible { outline: 2px solid #4A6B5D; outline-offset: -2px; }
 .ac-pt:active > span { background: #3A5A4A; }
 @media (hover: hover) { .ac-pt:not(.is-on):hover > span { background: rgba(244, 243, 238, .2); color: #F4F3EE; } }
 .ac-pts + .ac-pl { margin-top: 8px; }
+
+/* pemutar Spotify di dalam kartu + baris lagu yang bisa diketuk */
+.ac-player { margin: -8px 0 20px; }
+.ac-player[hidden] { display: none; }
+.ac-player iframe { display: block; width: 100%; border: 0; border-radius: 12px; background: #121212; }
+.ac-tr[hidden] { display: none; }
+button.ac-ri { width: 100%; border: 0; background: transparent; font: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+button.ac-ri:focus-visible { outline: 2px solid #4A6B5D; outline-offset: -2px; }
+@media (hover: hover) { button.ac-ri:hover { background: rgba(244, 243, 238, .05); } button.ac-ri:hover .ac-cv img { scale: 1.08; } }
