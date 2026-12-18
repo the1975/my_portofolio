@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="css/certs.css">
   <link rel="stylesheet" href="css/gallery.css">
   <link rel="stylesheet" href="css/activity.css">
+  <link rel="stylesheet" href="css/contact.css">
 </head>
 <body class="bg-paper font-sans text-ink antialiased">
 
@@ -251,7 +252,77 @@
       </div>
     </section>
 
+
+    <section id="contact" class="px-4 pb-16 pt-24 md:px-8 md:pb-20 md:pt-32">
+      <div class="mx-auto max-w-6xl">
+        <div class="ct-grid">
+          <figure class="rv ct-pic">
+            <span class="ct-bk" aria-hidden="true"></span>
+            <div class="ct-fr"><img src="img/profil/contact.jpg" alt="" loading="lazy" decoding="async" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='img/profil/hero.jpg'}else{this.remove()}"></div>
+          </figure>
+
+          <div class="ct-body">
+            <span class="rv ct-tag" data-i18n="ct.tag">OPEN FOR COLLABORATION</span>
+            <h2 class="rv ct-h font-pixel text-5xl font-bold tracking-tight md:text-6xl" style="--d:80ms" data-i18n="ct.title">Let's Work Together.</h2>
+            <p class="rv ct-p" style="--d:160ms" data-i18n="ct.desc"></p>
+            <div class="ct-cards">
+              <div class="rv ct-cw" style="--d:240ms">
+                <button type="button" id="ctMail" class="ct-card" aria-haspopup="dialog"><span class="ct-ci">
+                  <span class="ct-ch"><span class="ct-chip"><i>01 /</i>EMAIL</span><svg class="ct-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6.5L20.5 7"/></svg></span>
+                  <span class="ct-ct" data-i18n="ct.c1.t">Send an Email</span><span class="ct-cd" data-i18n="ct.c1.d"></span>
+                  <span class="ct-cl"><span data-i18n="ct.c1.l">Open Form</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+                </span></button>
+              </div>
+              <div class="rv ct-cw" style="--d:320ms">
+                <a id="ctWa" class="ct-card ct-card--light" target="_blank" rel="noopener"><span class="ct-ci">
+                  <span class="ct-ch"><span class="ct-chip"><i>02 /</i>WHATSAPP</span><svg class="ct-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5c-4.7 0-8.5 3.4-8.5 7.6 0 1.8.7 3.5 1.9 4.8L4.5 20l4.3-1.5c1 .3 2 .5 3.2.5 4.7 0 8.5-3.4 8.5-7.6S16.7 3.5 12 3.5z"/></svg></span>
+                  <span class="ct-ct" data-i18n="ct.c2.t">Chat on WhatsApp</span><span class="ct-cd" data-i18n="ct.c2.d"></span>
+                  <span class="ct-cl"><span data-i18n="ct.c2.l">Start Chat</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+                </span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <dialog id="ctModal" class="ct-m" aria-labelledby="ctMT">
+        <div class="ct-ov"></div>
+        <div class="ct-box">
+          <span class="ct-mb" aria-hidden="true"></span>
+          <div class="ct-mc"><div class="ct-mi"><div class="ct-ms">
+            <div class="ct-mh">
+              <span class="ct-chip" style="--chip:#4A6B5D;--chipt:#F4F3EE;--chipn:rgba(244,243,238,.66)"><i>01 /</i><span data-i18n="ct.m.tag">SEND EMAIL</span></span>
+              <button type="button" id="ctX" class="ct-x"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span></button>
+            </div>
+            <div id="ctIntro"><h3 id="ctMT" class="ct-mt"></h3><p class="ct-ms-sub" data-i18n="ct.m.sub"></p></div>
+            <form id="ctForm" class="ct-fm" novalidate>
+              <div class="ct-f"><label class="ct-lb" for="ctName" data-i18n="ct.l.name">Name</label><input class="ct-in" id="ctName" name="name" type="text" autocomplete="name" maxlength="80" required><p class="ct-er" id="ctNameE" aria-live="polite"></p></div>
+              <div class="ct-f"><label class="ct-lb" for="ctEmail" data-i18n="ct.l.email">Email</label><input class="ct-in" id="ctEmail" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" required><p class="ct-er" id="ctEmailE" aria-live="polite"></p></div>
+              <div class="ct-f"><label class="ct-lb" for="ctMsg" data-i18n="ct.l.msg">Message</label><textarea class="ct-in" id="ctMsg" name="message" rows="4" maxlength="2000" required></textarea><p class="ct-er" id="ctMsgE" aria-live="polite"></p></div>
+              <input class="ct-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <p id="ctSt" class="ct-st" role="alert" hidden></p>
+              <div class="ct-fr2"><span class="ct-bw"><button type="submit" id="ctSend" class="ct-sub"><span id="ctSendT">Send Message</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></button></span><p class="ct-note" data-i18n="ct.note"></p></div>
+            </form>
+            <div id="ctOk" class="ct-ok" hidden>
+              <svg class="ct-chk" viewBox="0 0 56 56" fill="none" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#E4EBE6" stroke="#1C1C1C" stroke-width="2"/><path d="M16 29l8 8 16-18" stroke="#4A6B5D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <h3 data-i18n="ct.ok.t">Message sent!</h3><p data-i18n="ct.ok.p"></p>
+              <span class="ct-bw"><button type="button" id="ctOkB" class="ct-sub"><span data-i18n="ct.ok.b">Close</span></button></span>
+            </div>
+          </div></div></div>
+        </div>
+      </dialog>
+    </section>
+
   </main>
+  <footer class="px-4 pb-8 md:px-8">
+    <div class="mx-auto max-w-6xl">
+      <div class="ct-foot">
+        <span id="ctCopy" class="ct-copy"></span>
+        <ul id="ctLinks" class="ct-fl"></ul>
+        <button type="button" id="ctTop" class="ct-top"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span></button>
+      </div>
+    </div>
+  </footer>
 
   <script src="js/data.js"></script>
   <script src="js/i18n.js"></script>
@@ -261,6 +332,7 @@
   <script src="js/certs.js"></script>
   <script src="js/gallery.js"></script>
   <script src="js/activity.js"></script>
+  <script src="js/contact.js"></script>
   <script src="js/talk-data.js"></script><script src="js/talk.js"></script>
   <script src="js/core.js"></script>
   <script src="js/about-fx.js"></script>
